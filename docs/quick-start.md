@@ -28,10 +28,15 @@ end the game. Everything speeds up as you score. Reaching 200 or 500 points clea
 |---|---|
 | 1 | Start Game A |
 | 2 | Start Game B: some parachutists get caught in the palm tree and drop without warning |
+| K | Kids mode on or off, before starting a game |
 | Space or Enter | Play the same game again |
 | Left / Right, or A / D | Row |
 | M | Sound on or off |
 | Esc | Quit. A game in progress is not counted towards the best score |
+
+**Kids mode** is for ages 5 to 12. Everything runs 2.5 times slower, and anyone you miss swims to
+the beach instead of meeting the shark. It still counts as a miss. Kids mode has its own best scores
+and is off each time the game opens. To change the speed, edit `KidsSlowdown` in `GameRules.cs`.
 
 The best score for each game is saved in `%APPDATA%\Godot\app_userdata\Parachute\high_scores.cfg`.
 Delete that file to reset them.

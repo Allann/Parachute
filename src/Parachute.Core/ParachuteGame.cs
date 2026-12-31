@@ -22,14 +22,18 @@ public sealed class ParachuteGame(GameRules rules, IDropSchedule dropSchedule)
 
     public GameStatus Status { get; private set; } = GameStatus.ReadyToStart;
     public GameMode Mode { get; private set; } = GameMode.GameA;
+    public Difficulty Difficulty { get; private set; } = Difficulty.Normal;
     public int Score { get; private set; }
     public int Misses { get; private set; }
     public Lane BoatLane { get; private set; } = Lane.Middle;
     public IReadOnlyList<Parachutist> Parachutists => _parachutists;
 
-    public void Start(GameMode mode)
+    private double TickSeconds => rules.GetTickSeconds(Score, Difficulty);
+
+    public void Start(GameMode mode, Difficulty difficulty = Difficulty.Normal)
     {
         Mode = mode;
+        Difficulty = difficulty;
         _parachutists.Clear();
         _secondsIntoTick = 0;
         Score = 0;
@@ -49,9 +53,9 @@ public sealed class ParachuteGame(GameRules rules, IDropSchedule dropSchedule)
         if (Status != GameStatus.Playing) return;
 
         _secondsIntoTick += elapsedSeconds;
-        while (Status == GameStatus.Playing && _secondsIntoTick >= rules.GetTickSeconds(Score))
+        while (Status == GameStatus.Playing && _secondsIntoTick >= TickSeconds)
         {
-            _secondsIntoTick -= rules.GetTickSeconds(Score);
+            _secondsIntoTick -= TickSeconds;
             RunTick();
         }
     }
@@ -61,7 +65,7 @@ public sealed class ParachuteGame(GameRules rules, IDropSchedule dropSchedule)
     {
         var tickProgress = parachutist.IsSnagged
             ? 0
-            : Math.Min(1, _secondsIntoTick / rules.GetTickSeconds(Score));
+            : Math.Min(1, _secondsIntoTick / TickSeconds);
         return Math.Min(1, (parachutist.StepsFallen + tickProgress) / rules.FallSteps);
     }
 

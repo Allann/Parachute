@@ -10,14 +10,14 @@ public class HighScoresTests
     {
         // Arrange
         var highScores = new HighScores();
-        highScores.TryBeat(GameMode.GameA, 10);
+        highScores.TryBeat(GameMode.GameA, Difficulty.Normal, 10);
 
         // Act
-        var isNewBest = highScores.TryBeat(GameMode.GameA, score);
+        var isNewBest = highScores.TryBeat(GameMode.GameA, Difficulty.Normal, score);
 
         // Assert
         Assert.Equal(expectedIsNewBest, isNewBest);
-        Assert.Equal(expectedBest, highScores.GetBest(GameMode.GameA));
+        Assert.Equal(expectedBest, highScores.GetBest(GameMode.GameA, Difficulty.Normal));
     }
 
     [Fact]
@@ -27,9 +27,23 @@ public class HighScoresTests
         var highScores = new HighScores();
 
         // Act
-        highScores.TryBeat(GameMode.GameA, 10);
+        highScores.TryBeat(GameMode.GameA, Difficulty.Normal, 10);
 
         // Assert
-        Assert.Equal(0, highScores.GetBest(GameMode.GameB));
+        Assert.Equal(0, highScores.GetBest(GameMode.GameB, Difficulty.Normal));
+    }
+
+    [Fact]
+    public void TryBeat_KidsMode_LeavesNormalAlone()
+    {
+        // Arrange
+        var highScores = new HighScores();
+
+        // Act
+        highScores.TryBeat(GameMode.GameA, Difficulty.Kids, 10);
+
+        // Assert
+        Assert.Equal(10, highScores.GetBest(GameMode.GameA, Difficulty.Kids));
+        Assert.Equal(0, highScores.GetBest(GameMode.GameA, Difficulty.Normal));
     }
 }

@@ -79,7 +79,7 @@ _data = {
 }
 point_count = 9
 
-[node name="Main" type="Node3D" node_paths=PackedStringArray("Boat", "Hud", "Sounds", "FallPaths", "TreePath")]
+[node name="Main" type="Node3D" node_paths=PackedStringArray("Boat", "Hud", "Sounds", "FallPaths", "TreePath", "Beaches")]
 script = ExtResource("game_view")
 ParachutistScene = ExtResource("Parachutist")
 SharkScene = ExtResource("Shark")
@@ -88,6 +88,7 @@ Hud = NodePath("Hud")
 Sounds = NodePath("Sounds")
 FallPaths = [NodePath("FallPaths/Left"), NodePath("FallPaths/Middle"), NodePath("FallPaths/Right")]
 TreePath = NodePath("FallPaths/ThroughTree")
+Beaches = [NodePath("LeftBeach"), NodePath("RightBeach")]
 
 [node name="Camera" type="Camera3D" parent="."]
 position = Vector3(0, 5.2, 15)
@@ -113,6 +114,12 @@ position = Vector3(-10, 0, -1)
 position = Vector3(10.4, 0, -1.5)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="LeftBeach" type="Marker3D" parent="."]
+position = Vector3(-8.2, 0.27, 0)
+
+[node name="RightBeach" type="Marker3D" parent="."]
+position = Vector3(8.3, 0.35, -0.3)
 
 [node name="Helicopter" parent="." instance=ExtResource("Helicopter")]
 position = Vector3(7.8, 8.2, 0)

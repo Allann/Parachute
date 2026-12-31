@@ -17,6 +17,12 @@ public partial class ParachutistView : Node3D
     private const float PoseHoldShare = 0.6f;
 
     private const float SwimmingHeight = -1.05f;
+    private const float SplashSeconds = 0.25f;
+    private const float SwimmingSpeed = 2.5f;
+
+    // Far enough towards the camera to swim past the boat instead of through it.
+    private const float SwimmingLaneZ = 2;
+
     private static readonly Vector3 CollapsedCanopy = new(1.2f, 0.05f, 1.2f);
 
     // Where the snagged canopy is hooked, which is the point it swings around.
@@ -65,9 +71,33 @@ public partial class ParachutistView : Node3D
     {
         Animations.Play("Swim");
         var tween = CreateTween().SetParallel();
-        tween.TweenProperty(this, "position:y", SwimmingHeight, 0.25);
-        tween.TweenProperty(Canopy, "scale", CollapsedCanopy, 0.25);
+        tween.TweenProperty(this, "position:y", SwimmingHeight, SplashSeconds);
+        tween.TweenProperty(Canopy, "scale", CollapsedCanopy, SplashSeconds);
         tween.Chain().TweenCallback(Callable.From(Canopy.Hide));
+    }
+
+    /// <summary>Call after <see cref="SplashDown"/>. Swims to the beach, jumps for joy and leaves.</summary>
+    public void SwimAshore(Vector3 beach)
+    {
+        // The figure looks to the right, so mirror it to swim left.
+        if (beach.X < Position.X) Scale = new Vector3(-1, 1, 1);
+
+        var start = Position with { Y = SwimmingHeight };
+        var pastTheBoat = new Vector3(Mathf.Lerp(start.X, beach.X, 0.3f), SwimmingHeight, SwimmingLaneZ);
+        var shallows = new Vector3(Mathf.Lerp(start.X, beach.X, 0.8f), SwimmingHeight, SwimmingLaneZ);
+
+        var tween = CreateTween();
+        tween.TweenInterval(SplashSeconds);
+        tween.TweenProperty(this, "position", pastTheBoat, start.DistanceTo(pastTheBoat) / SwimmingSpeed);
+        tween.TweenProperty(this, "position", shallows, pastTheBoat.DistanceTo(shallows) / SwimmingSpeed);
+        tween.TweenProperty(this, "position", beach, shallows.DistanceTo(beach) / SwimmingSpeed);
+        for (var jump = 0; jump < 2; jump++)
+        {
+            tween.TweenProperty(this, "position:y", beach.Y + 0.5f, 0.2).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
+            tween.TweenProperty(this, "position:y", beach.Y, 0.2).SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
+        }
+
+        tween.TweenCallback(Callable.From(QueueFree)).SetDelay(0.3);
     }
 
     /// <summary>Turns steady progress into hold, flick, hold, flick. The path down stays smooth.</summary>

@@ -18,7 +18,15 @@ public sealed record GameRules
     public double FastestTickSeconds { get; init; } = 0.22;
     public double TickSecondsRemovedPerPoint { get; init; } = 0.004;
 
+    /// <summary>
+    /// How many times slower kids mode is. At 2.5, its top speed is the speed a normal game starts at.
+    /// </summary>
+    public double KidsSlowdown { get; init; } = 2.5;
+
     /// <summary>Ticks get shorter as the score rises, so everything speeds up together.</summary>
-    public double GetTickSeconds(int score) =>
-        Math.Max(FastestTickSeconds, StartingTickSeconds - score * TickSecondsRemovedPerPoint);
+    public double GetTickSeconds(int score, Difficulty difficulty)
+    {
+        var normalSeconds = Math.Max(FastestTickSeconds, StartingTickSeconds - score * TickSecondsRemovedPerPoint);
+        return difficulty == Difficulty.Kids ? normalSeconds * KidsSlowdown : normalSeconds;
+    }
 }

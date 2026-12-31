@@ -239,6 +239,10 @@ play_again={
 "script": null
 )]
 }
+toggle_kids_mode={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":75)]
+}
 quit_game={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"physical_keycode":4194305)]

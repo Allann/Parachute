@@ -13,6 +13,7 @@ public partial class GameView : Node3D
     private readonly Dictionary<int, ParachutistView> _parachutistViews = [];
     private readonly HighScores _highScores = HighScoreStorage.Load();
     private bool _isNewBest;
+    private Difficulty _chosenDifficulty = Difficulty.Normal;
 
     // [Export] makes these show up in the editor's Inspector, a little like dependency injection.
     [Export] public required PackedScene ParachutistScene { get; set; }
@@ -26,6 +27,9 @@ public partial class GameView : Node3D
 
     /// <summary>The way down for anyone who gets caught in the palm tree.</summary>
     [Export] public required Path3D TreePath { get; set; }
+
+    /// <summary>The beaches that people swim to in kids mode. Drag them in the editor.</summary>
+    [Export] public required Godot.Collections.Array<Node3D> Beaches { get; set; }
 
     /// <summary>Godot calls this once, when the scene has loaded.</summary>
     public override void _Ready()
@@ -42,7 +46,7 @@ public partial class GameView : Node3D
         if (@event.IsActionPressed("quit_game")) GetTree().Quit();
         else if (@event.IsActionPressed("toggle_mute")) Sounds.ToggleMute();
         else if (_game.Status == GameStatus.Playing) RowBoat(@event);
-        else StartChosenGame(@event);
+        else UseMenu(@event);
     }
 
     /// <summary>Godot calls this every frame. <paramref name="delta"/> is the seconds since the last one.</summary>
@@ -52,7 +56,7 @@ public partial class GameView : Node3D
 
         Boat.RowTo(Stage.GetLaneX(_game.BoatLane));
         ShowParachutists();
-        Hud.ShowGame(_game, _highScores, _isNewBest);
+        Hud.ShowGame(_game, _highScores, _isNewBest, _chosenDifficulty);
     }
 
     private void RowBoat(InputEvent @event)
@@ -60,6 +64,15 @@ public partial class GameView : Node3D
         if (@event.IsActionPressed("move_left")) _game.MoveBoatLeft();
         else if (@event.IsActionPressed("move_right")) _game.MoveBoatRight();
     }
+
+    private void UseMenu(InputEvent @event)
+    {
+        if (@event.IsActionPressed("toggle_kids_mode")) ToggleKidsMode();
+        else StartChosenGame(@event);
+    }
+
+    private void ToggleKidsMode() =>
+        _chosenDifficulty = _chosenDifficulty == Difficulty.Kids ? Difficulty.Normal : Difficulty.Kids;
 
     private void StartChosenGame(InputEvent @event)
     {
@@ -73,13 +86,13 @@ public partial class GameView : Node3D
         foreach (var view in _parachutistViews.Values) view.QueueFree();
         _parachutistViews.Clear();
         _isNewBest = false;
-        _game.Start(mode);
+        _game.Start(mode, _chosenDifficulty);
     }
 
     private void EndGame()
     {
         Sounds.PlayGameOver();
-        _isNewBest = _highScores.TryBeat(_game.Mode, _game.Score);
+        _isNewBest = _highScores.TryBeat(_game.Mode, _game.Difficulty, _game.Score);
         if (_isNewBest) HighScoreStorage.Save(_highScores);
     }
 
@@ -122,8 +135,17 @@ public partial class GameView : Node3D
         if (!_parachutistViews.Remove(parachutist.Id, out var view)) return;
 
         view.SplashDown();
+        if (_game.Difficulty == Difficulty.Kids) view.SwimAshore(GetNearestBeach(view.Position));
+        else SendShark(view);
+    }
+
+    private Vector3 GetNearestBeach(Vector3 swimmer) =>
+        Beaches.Select(beach => beach.Position).MinBy(swimmer.DistanceSquaredTo);
+
+    private void SendShark(ParachutistView swimmer)
+    {
         var shark = SharkScene.Instantiate<SharkView>();
         AddChild(shark);
-        shark.Chase(view);
+        shark.Chase(swimmer);
     }
 }

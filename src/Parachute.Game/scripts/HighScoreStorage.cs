@@ -8,7 +8,6 @@ public static class HighScoreStorage
 {
     // Godot maps user:// to %APPDATA%\Godot\app_userdata\Parachute on Windows.
     private const string FilePath = "user://high_scores.cfg";
-    private const string Section = "best";
 
     public static HighScores Load()
     {
@@ -23,9 +22,10 @@ public static class HighScoreStorage
             return highScores;
         }
 
-        foreach (var mode in Enum.GetValues<GameMode>())
+        foreach (var (mode, difficulty) in GetEveryKindOfGame())
         {
-            highScores.TryBeat(mode, file.GetValue(Section, mode.ToString(), 0).AsInt32());
+            var best = file.GetValue(GetSection(difficulty), mode.ToString(), 0).AsInt32();
+            highScores.TryBeat(mode, difficulty, best);
         }
 
         return highScores;
@@ -34,12 +34,20 @@ public static class HighScoreStorage
     public static void Save(HighScores highScores)
     {
         var file = new ConfigFile();
-        foreach (var mode in Enum.GetValues<GameMode>())
+        foreach (var (mode, difficulty) in GetEveryKindOfGame())
         {
-            file.SetValue(Section, mode.ToString(), highScores.GetBest(mode));
+            file.SetValue(GetSection(difficulty), mode.ToString(), highScores.GetBest(mode, difficulty));
         }
 
         var error = file.Save(FilePath);
         if (error != Error.Ok) GD.PushWarning($"Could not save high scores: {error}");
     }
+
+    private static IEnumerable<(GameMode Mode, Difficulty Difficulty)> GetEveryKindOfGame() =>
+        from mode in Enum.GetValues<GameMode>()
+        from difficulty in Enum.GetValues<Difficulty>()
+        select (mode, difficulty);
+
+    // Normal scores keep the section name from before kids mode existed, so that they still load.
+    private static string GetSection(Difficulty difficulty) => difficulty == Difficulty.Kids ? "best_kids" : "best";
 }

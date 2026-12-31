@@ -178,16 +178,36 @@ public class ParachuteGameTests
     }
 
     [Theory]
-    [InlineData(0, 0.55)]
-    [InlineData(50, 0.35)]
-    [InlineData(1000, 0.22)]
-    public void GetTickSeconds_AsScoreRises_SpeedsUpToALimit(int score, double expectedSeconds)
+    [InlineData(5.9, 0)]
+    [InlineData(6, 1)]
+    public void Advance_KidsMode_CountsTheMissWhenTheSlowerFallEnds(double seconds, int expectedMisses)
+    {
+        // Arrange: twice as slow, so the landing at 3s moves to 6s.
+        var rules = SimpleRules with { KidsSlowdown = 2 };
+        var game = new ParachuteGame(rules, new ScriptedDropSchedule(Lane.Left));
+        game.Start(GameMode.GameA, Difficulty.Kids);
+
+        // Act
+        game.Advance(seconds);
+
+        // Assert
+        Assert.Equal(expectedMisses, game.Misses);
+    }
+
+    [Theory]
+    [InlineData(Difficulty.Normal, 0, 0.55)]
+    [InlineData(Difficulty.Normal, 50, 0.35)]
+    [InlineData(Difficulty.Normal, 1000, 0.22)]
+    [InlineData(Difficulty.Kids, 0, 1.375)]
+    [InlineData(Difficulty.Kids, 50, 0.875)]
+    [InlineData(Difficulty.Kids, 1000, 0.55)]
+    public void GetTickSeconds_AsScoreRises_SpeedsUpToALimit(Difficulty difficulty, int score, double expectedSeconds)
     {
         // Arrange
         var rules = new GameRules();
 
         // Act
-        var tickSeconds = rules.GetTickSeconds(score);
+        var tickSeconds = rules.GetTickSeconds(score, difficulty);
 
         // Assert
         Assert.Equal(expectedSeconds, tickSeconds, precision: 6);

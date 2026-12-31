@@ -4,6 +4,7 @@ A 3D take on the 1981 Game & Watch game, written in C# with Godot. A personal pr
 learning Godot and 3D.
 
 Row the boat to catch the parachutists. Three misses and the game is over.
+A slower kids mode, for ages 5 to 12, lets anyone you miss swim ashore.
 
 ## Getting started
 
