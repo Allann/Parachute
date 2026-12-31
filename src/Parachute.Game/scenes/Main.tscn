@@ -128,15 +128,19 @@ GameOver = NodePath("GameOver")
 
 [node name="Step" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("step_sound")
+volume_db = -2.5
 
 [node name="Catch" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("catch_sound")
+volume_db = -2.5
 
 [node name="Miss" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("miss_sound")
+volume_db = -2.5
 
 [node name="GameOver" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("game_over_sound")
+volume_db = -2.5
 
 [node name="Hud" type="CanvasLayer" parent="." node_paths=PackedStringArray("ScoreLabel", "MissesLabel", "ModeLabel", "MessageLabel")]
 script = ExtResource("hud")
