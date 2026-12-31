@@ -4,3 +4,6 @@ obj/
 .vs/
 *.user
 dist/
+
+# Manuals and guides by other people, kept locally for reference
+docs/*.pdf

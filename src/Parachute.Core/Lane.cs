@@ -1,6 +1,6 @@
 namespace Parachute.Core;
 
-/// <summary>The three columns that parachutists fall down and the boat moves between.</summary>
+/// <summary>The three places where people come down, and that the boat or the net moves between.</summary>
 public enum Lane
 {
     Left,

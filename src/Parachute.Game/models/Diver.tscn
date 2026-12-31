@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/DiverView.cs" id="script"]
+[ext_resource type="PackedScene" path="res://models/Figure.tscn" id="Figure"]
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.035, 0.035, 0.045, 1)
+roughness = 0.6
+rim_enabled = true
+rim = 0.5
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.93, 0.66, 0.25, 1)
+roughness = 0.35
+metallic = 0.3
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+albedo_color = Color(0.8, 0.93, 1, 1)
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="sack"]
+albedo_color = Color(0.62, 0.4, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(1, 0.82, 0.2, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.5, 0.35, 0.05, 1)
+
+[sub_resource type="StandardMaterial3D" id="bubble"]
+albedo_color = Color(0.75, 0.92, 1, 0.35)
+roughness = 0.05
+transparency = 1
+
+[sub_resource type="SphereMesh" id="helmet_mesh"]
+material = SubResource("brass")
+radius = 0.45
+height = 0.9
+
+[sub_resource type="CylinderMesh" id="window_mesh"]
+material = SubResource("glass")
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.08
+
+[sub_resource type="TorusMesh" id="frame_mesh"]
+material = SubResource("brass")
+inner_radius = 0.24
+outer_radius = 0.34
+
+[sub_resource type="BoxMesh" id="bar_mesh"]
+material = SubResource("ink")
+size = Vector3(0.54, 0.05, 0.04)
+
+[sub_resource type="SphereMesh" id="sack_mesh"]
+material = SubResource("sack")
+radius = 0.38
+height = 0.8
+
+[sub_resource type="SphereMesh" id="coin_mesh"]
+material = SubResource("gold")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="SphereMesh" id="bubble_mesh"]
+material = SubResource("bubble")
+radius = 1.5
+height = 3
+
+[node name="Diver" type="Node3D" node_paths=PackedStringArray("Figure", "Bag", "Bubble")]
+script = ExtResource("script")
+Figure = NodePath("Figure")
+Bag = NodePath("Bag")
+Bubble = NodePath("Bubble")
+
+[node name="Figure" parent="." instance=ExtResource("Figure")]
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Helmet" type="MeshInstance3D" parent="Figure"]
+mesh = SubResource("helmet_mesh")
+position = Vector3(0, 1.42, 0)
+
+[node name="Window" type="MeshInstance3D" parent="Figure"]
+mesh = SubResource("window_mesh")
+position = Vector3(0.12, 1.42, 0.42)
+rotation = Vector3(1.5708, 0.25, 0)
+
+[node name="Frame" type="MeshInstance3D" parent="Figure"]
+mesh = SubResource("frame_mesh")
+position = Vector3(0.12, 1.42, 0.42)
+rotation = Vector3(1.5708, 0.25, 0)
+
+[node name="BarAcross" type="MeshInstance3D" parent="Figure"]
+mesh = SubResource("bar_mesh")
+position = Vector3(0.13, 1.42, 0.48)
+rotation = Vector3(0, 0.25, 0)
+
+[node name="BarDown" type="MeshInstance3D" parent="Figure"]
+mesh = SubResource("bar_mesh")
+position = Vector3(0.13, 1.42, 0.48)
+rotation = Vector3(0, 0.25, 1.5708)
+
+[node name="Bag" type="Node3D" parent="."]
+position = Vector3(-0.5, 0.9, 0.25)
+visible = false
+
+[node name="Sack" type="MeshInstance3D" parent="Bag"]
+mesh = SubResource("sack_mesh")
+
+[node name="Coin1" type="MeshInstance3D" parent="Bag"]
+mesh = SubResource("coin_mesh")
+position = Vector3(-0.1, 0.38, 0.1)
+
+[node name="Coin2" type="MeshInstance3D" parent="Bag"]
+mesh = SubResource("coin_mesh")
+position = Vector3(0.1, 0.4, 0.05)
+
+[node name="Coin3" type="MeshInstance3D" parent="Bag"]
+mesh = SubResource("coin_mesh")
+position = Vector3(0, 0.44, -0.08)
+
+[node name="Bubble" type="MeshInstance3D" parent="."]
+mesh = SubResource("bubble_mesh")
+position = Vector3(0, 1, 0)
+visible = false

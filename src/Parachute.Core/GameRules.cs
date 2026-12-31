@@ -1,14 +1,11 @@
 namespace Parachute.Core;
 
-/// <summary>Every number that affects difficulty, in one place so it is easy to tune.</summary>
-public sealed record GameRules
+/// <summary>
+/// The numbers that affect difficulty in every game. Each game adds its own and changes these
+/// defaults in its own rules, such as <see cref="FireRules"/>.
+/// </summary>
+public record GameRules
 {
-    /// <summary>How many ticks a parachutist takes to fall from the helicopter to the water.</summary>
-    public int FallSteps { get; init; } = 8;
-
-    /// <summary>In Game B, how many steps into the fall the palm tree is.</summary>
-    public int SnagStep { get; init; } = 4;
-
     public int MaxMisses { get; init; } = 3;
 
     /// <summary>Reaching one of these scores wipes the misses, as a reward.</summary>
@@ -18,15 +15,19 @@ public sealed record GameRules
     public double FastestTickSeconds { get; init; } = 0.22;
     public double TickSecondsRemovedPerPoint { get; init; } = 0.004;
 
+    /// <summary>How many times faster Game B is. Most games make it harder in some other way.</summary>
+    public double GameBSpeedup { get; init; } = 1;
+
     /// <summary>
-    /// How many times slower kids mode is. At 2.5, its top speed is the speed a normal game starts at.
+    /// How many times slower kids mode is. At 2.5, its top speed is about the speed a normal game starts at.
     /// </summary>
     public double KidsSlowdown { get; init; } = 2.5;
 
     /// <summary>Ticks get shorter as the score rises, so everything speeds up together.</summary>
-    public double GetTickSeconds(int score, Difficulty difficulty)
+    public double GetTickSeconds(int score, GameMode mode, Difficulty difficulty)
     {
         var normalSeconds = Math.Max(FastestTickSeconds, StartingTickSeconds - score * TickSecondsRemovedPerPoint);
-        return difficulty == Difficulty.Kids ? normalSeconds * KidsSlowdown : normalSeconds;
+        var modeSeconds = mode == GameMode.GameB ? normalSeconds / GameBSpeedup : normalSeconds;
+        return difficulty == Difficulty.Kids ? modeSeconds * KidsSlowdown : modeSeconds;
     }
 }

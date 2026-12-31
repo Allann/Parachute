@@ -1,72 +1,32 @@
 namespace Parachute.Core;
 
 /// <summary>
-/// The whole game, with no knowledge of graphics. Like the original, the rules only change
-/// once per tick. <see cref="GetFallProgress"/> fills in the time between ticks, which lets a
-/// renderer show smooth movement on top of stepped rules.
+/// People jump from a helicopter, and a boat has to be underneath them when they land. In Game B,
+/// some of them get caught in a palm tree on the way down.
 /// </summary>
-public sealed class ParachuteGame(GameRules rules, IDropSchedule dropSchedule)
+public sealed class ParachuteGame(ParachuteRules rules, IDropSchedule dropSchedule) : ArcadeGame(rules)
 {
+    private readonly ParachuteRules _rules = rules;
     private readonly List<Parachutist> _parachutists = [];
-    private double _secondsIntoTick;
     private int _ticksUntilNextDrop;
     private Drop _nextDrop;
     private int _nextParachutistId;
 
-    /// <summary>Raised on every tick that leaves someone in the air. The original beeps on each one.</summary>
-    public event Action? StepTaken;
-
     public event Action<Parachutist>? ParachutistCaught;
     public event Action<Parachutist>? ParachutistMissed;
-    public event Action? GameEnded;
 
-    public GameStatus Status { get; private set; } = GameStatus.ReadyToStart;
-    public GameMode Mode { get; private set; } = GameMode.GameA;
-    public Difficulty Difficulty { get; private set; } = Difficulty.Normal;
-    public int Score { get; private set; }
-    public int Misses { get; private set; }
     public Lane BoatLane { get; private set; } = Lane.Middle;
     public IReadOnlyList<Parachutist> Parachutists => _parachutists;
-
-    private double TickSeconds => rules.GetTickSeconds(Score, Difficulty);
-
-    public void Start(GameMode mode, Difficulty difficulty = Difficulty.Normal)
-    {
-        Mode = mode;
-        Difficulty = difficulty;
-        _parachutists.Clear();
-        _secondsIntoTick = 0;
-        Score = 0;
-        Misses = 0;
-        BoatLane = Lane.Middle;
-        Status = GameStatus.Playing;
-        QueueNextDrop();
-    }
 
     public void MoveBoatLeft() => MoveBoatTo(BoatLane - 1);
 
     public void MoveBoatRight() => MoveBoatTo(BoatLane + 1);
 
-    /// <summary>Call once per frame. Runs however many ticks are due, which is usually none.</summary>
-    public void Advance(double elapsedSeconds)
-    {
-        if (Status != GameStatus.Playing) return;
-
-        _secondsIntoTick += elapsedSeconds;
-        while (Status == GameStatus.Playing && _secondsIntoTick >= TickSeconds)
-        {
-            _secondsIntoTick -= TickSeconds;
-            RunTick();
-        }
-    }
-
     /// <summary>How far down a parachutist is, from 0 (helicopter) to 1 (water).</summary>
     public double GetFallProgress(Parachutist parachutist)
     {
-        var tickProgress = parachutist.IsSnagged
-            ? 0
-            : Math.Min(1, _secondsIntoTick / TickSeconds);
-        return Math.Min(1, (parachutist.StepsFallen + tickProgress) / rules.FallSteps);
+        var tickProgress = parachutist.IsSnagged ? 0 : TickProgress;
+        return Math.Min(1, (parachutist.StepsFallen + tickProgress) / _rules.FallSteps);
     }
 
     private void MoveBoatTo(Lane lane)
@@ -74,21 +34,28 @@ public sealed class ParachuteGame(GameRules rules, IDropSchedule dropSchedule)
         if (Status == GameStatus.Playing && Enum.IsDefined(lane)) BoatLane = lane;
     }
 
-    private void RunTick()
+    protected override void Reset()
     {
-        foreach (var parachutist in _parachutists) parachutist.RunTick(rules.SnagStep);
+        _parachutists.Clear();
+        BoatLane = Lane.Middle;
+        QueueNextDrop();
+    }
+
+    protected override void RunTick()
+    {
+        foreach (var parachutist in _parachutists) parachutist.RunTick(_rules.SnagStep);
 
         LandParachutists();
         if (Status != GameStatus.Playing) return;
 
         FreeSnaggedParachutists();
         DropWhenDue();
-        if (_parachutists.Count > 0) StepTaken?.Invoke();
+        if (_parachutists.Count > 0) AnnounceStep();
     }
 
     private void LandParachutists()
     {
-        var landed = _parachutists.Where(parachutist => parachutist.StepsFallen >= rules.FallSteps).ToList();
+        var landed = _parachutists.Where(parachutist => parachutist.StepsFallen >= _rules.FallSteps).ToList();
         foreach (var parachutist in landed)
         {
             _parachutists.Remove(parachutist);
@@ -99,17 +66,14 @@ public sealed class ParachuteGame(GameRules rules, IDropSchedule dropSchedule)
 
     private void Catch(Parachutist parachutist)
     {
-        Score++;
-        if (rules.ScoresThatClearMisses.Contains(Score)) Misses = 0;
+        AddPoints(1);
         ParachutistCaught?.Invoke(parachutist);
     }
 
     private void Miss(Parachutist parachutist)
     {
-        Misses++;
-        if (Misses >= rules.MaxMisses) Status = GameStatus.GameOver;
+        AddMiss();
         ParachutistMissed?.Invoke(parachutist);
-        if (Status == GameStatus.GameOver) GameEnded?.Invoke();
     }
 
     private void FreeSnaggedParachutists()
@@ -141,7 +105,7 @@ public sealed class ParachuteGame(GameRules rules, IDropSchedule dropSchedule)
 
         // There is only room for one in the tree, so anyone else falls straight past it.
         var isTreeTaken = _parachutists.Any(other =>
-            other.IsHeadingThroughTree && (other.IsSnagged || other.StepsFallen < rules.SnagStep));
+            other.IsHeadingThroughTree && (other.IsSnagged || other.StepsFallen < _rules.SnagStep));
         var snagTicks = isTreeTaken ? 0 : _nextDrop.SnagTicks;
 
         _parachutists.Add(new Parachutist(_nextParachutistId++, _nextDrop.Lane, snagTicks));

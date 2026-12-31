@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Hud.cs" id="hud"]
+
+[sub_resource type="LabelSettings" id="big_text"]
+font_size = 56
+outline_size = 12
+outline_color = Color(0.1, 0.2, 0.3, 1)
+
+[sub_resource type="LabelSettings" id="message_text"]
+line_spacing = 8.0
+font_size = 40
+outline_size = 12
+outline_color = Color(0.1, 0.2, 0.3, 1)
+
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("ScoreLabel", "MissesLabel", "ModeLabel", "MessageLabel", "MessageShade")]
+script = ExtResource("hud")
+ScoreLabel = NodePath("ScoreLabel")
+MissesLabel = NodePath("MissesLabel")
+ModeLabel = NodePath("ModeLabel")
+MessageLabel = NodePath("MessageLabel")
+MessageShade = NodePath("MessageShade")
+
+[node name="MessageShade" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.1, 0.2, 0.3, 0.6)
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_left = 40.0
+offset_top = 24.0
+offset_right = 400.0
+offset_bottom = 104.0
+label_settings = SubResource("big_text")
+
+[node name="MissesLabel" type="Label" parent="."]
+offset_left = 200.0
+offset_top = 36.0
+offset_right = 600.0
+offset_bottom = 96.0
+label_settings = SubResource("message_text")
+
+[node name="ModeLabel" type="Label" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -80.0
+offset_right = 700.0
+offset_bottom = -20.0
+label_settings = SubResource("message_text")
+
+[node name="MessageLabel" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+label_settings = SubResource("message_text")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -22,10 +22,10 @@ public static class HighScoreStorage
             return highScores;
         }
 
-        foreach (var (mode, difficulty) in GetEveryKindOfGame())
+        foreach (var choice in GameChoice.All)
         {
-            var best = file.GetValue(GetSection(difficulty), mode.ToString(), 0).AsInt32();
-            highScores.TryBeat(mode, difficulty, best);
+            var best = file.GetValue(GetSection(choice), choice.Mode.ToString(), 0).AsInt32();
+            highScores.TryBeat(choice, best);
         }
 
         return highScores;
@@ -34,20 +34,19 @@ public static class HighScoreStorage
     public static void Save(HighScores highScores)
     {
         var file = new ConfigFile();
-        foreach (var (mode, difficulty) in GetEveryKindOfGame())
+        foreach (var choice in GameChoice.All)
         {
-            file.SetValue(GetSection(difficulty), mode.ToString(), highScores.GetBest(mode, difficulty));
+            file.SetValue(GetSection(choice), choice.Mode.ToString(), highScores.GetBest(choice));
         }
 
         var error = file.Save(FilePath);
         if (error != Error.Ok) GD.PushWarning($"Could not save high scores: {error}");
     }
 
-    private static IEnumerable<(GameMode Mode, Difficulty Difficulty)> GetEveryKindOfGame() =>
-        from mode in Enum.GetValues<GameMode>()
-        from difficulty in Enum.GetValues<Difficulty>()
-        select (mode, difficulty);
-
-    // Normal scores keep the section name from before kids mode existed, so that they still load.
-    private static string GetSection(Difficulty difficulty) => difficulty == Difficulty.Kids ? "best_kids" : "best";
+    // Parachute keeps the section names from when it was the only game, so that old scores still load.
+    private static string GetSection(GameChoice choice)
+    {
+        var section = choice.Difficulty == Difficulty.Kids ? "best_kids" : "best";
+        return choice.Title == GameTitle.Parachute ? section : $"{choice.Title}_{section}";
+    }
 }

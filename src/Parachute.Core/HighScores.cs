@@ -1,20 +1,29 @@
 namespace Parachute.Core;
 
-/// <summary>The best score for each game mode at each difficulty. Knows nothing about where scores are saved.</summary>
+/// <summary>One kind of game that has its own best score.</summary>
+public readonly record struct GameChoice(GameTitle Title, GameMode Mode, Difficulty Difficulty)
+{
+    public static IEnumerable<GameChoice> All =>
+        from title in Enum.GetValues<GameTitle>()
+        from mode in Enum.GetValues<GameMode>()
+        from difficulty in Enum.GetValues<Difficulty>()
+        select new GameChoice(title, mode, difficulty);
+}
+
+/// <summary>The best score for each <see cref="GameChoice"/>. Knows nothing about where scores are saved.</summary>
 public sealed class HighScores
 {
-    private readonly Dictionary<(GameMode, Difficulty), int> _bestScores = [];
+    private readonly Dictionary<GameChoice, int> _bestScores = [];
 
-    public int GetBest(GameMode mode, Difficulty difficulty) =>
-        _bestScores.GetValueOrDefault((mode, difficulty));
+    public int GetBest(GameChoice choice) => _bestScores.GetValueOrDefault(choice);
 
     /// <summary>Records the score if it is a new best.</summary>
     /// <returns>True if it was.</returns>
-    public bool TryBeat(GameMode mode, Difficulty difficulty, int score)
+    public bool TryBeat(GameChoice choice, int score)
     {
-        if (score <= GetBest(mode, difficulty)) return false;
+        if (score <= GetBest(choice)) return false;
 
-        _bestScores[(mode, difficulty)] = score;
+        _bestScores[choice] = score;
         return true;
     }
 }

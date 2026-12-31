@@ -21,25 +21,37 @@ This builds the code and starts the game. To open the project in the Godot edito
 
 ## 3. Play
 
-Row under each parachutist before they land. You score a point for each catch, and three misses
-end the game. Everything speeds up as you score. Reaching 200 or 500 points clears your misses.
-No more than three parachutists in a row jump into the same lane.
+Choose a game on the title screen with the arrow keys or the mouse. Three misses end a game, and
+everything speeds up as you score. The [README](../README.md#the-games) explains each game.
+
+On the title screen:
 
 | Key | Action |
 |---|---|
-| 1 | Start Game A |
-| 2 | Start Game B: some parachutists get caught in the palm tree and drop without warning |
-| K | Kids mode on or off, before starting a game |
-| Space or Enter | Play the same game again |
-| Left / Right, or A / D | Row |
-| M | Sound on or off |
-| Esc | Quit. A game in progress is not counted towards the best score |
+| Left / Right, or A / D | Choose a game |
+| 1, Space or Enter | Start Game A |
+| 2 | Start Game B |
+| K | Kids mode on or off |
+| Esc | Quit |
 
-**Kids mode** is for ages 5 to 12. Everything runs 2.5 times slower, and anyone you miss swims to
-the beach instead of meeting the shark. It still counts as a miss. Kids mode has its own best scores
-and is off each time the game opens. To change the speed, edit `KidsSlowdown` in `GameRules.cs`.
+In a game:
 
-The best score for each game is saved in `%APPDATA%\Godot\app_userdata\Parachute\high_scores.cfg`.
+| Key | Action |
+|---|---|
+| Left / Right, or A / D | Parachute and Fire: move the boat or the net. Octopus: swim |
+| Right, at the treasure chest | Octopus: fill the bag. Do it again for more points |
+| Q, P, A, L, or 7, 9, 1, 3 on the number pad | Manhole: cover the upper left, upper right, lower left or lower right hole |
+| Space or Enter | After a game ends, play the same one again |
+| M | Sound on or off, which also works on the title screen |
+| Esc | Back to the title screen. A game in progress is not counted towards the best score |
+
+Some scores clear your misses: 200 and 500 in Parachute, Fire and Octopus, and 300 in Manhole.
+
+**Kids mode** is for ages 5 to 12. Everything runs 2.5 times slower, and nobody gets hurt when you
+miss. It still counts as a miss. Kids mode has its own best scores and is off each time the program
+opens. To change the speed, edit `KidsSlowdown` in `GameRules.cs`.
+
+The best scores are saved in `%APPDATA%\Godot\app_userdata\Parachute\high_scores.cfg`.
 Delete that file to reset them.
 
 ## 4. Test

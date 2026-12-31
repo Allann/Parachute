@@ -1,0 +1,183 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ManholeGameView.cs" id="script"]
+[ext_resource type="PackedScene" path="res://models/Walker.tscn" id="Walker"]
+[ext_resource type="PackedScene" path="res://models/Cover.tscn" id="Cover"]
+[ext_resource type="PackedScene" path="res://models/Figure.tscn" id="Figure"]
+[ext_resource type="PackedScene" path="res://scenes/Hud.tscn" id="Hud"]
+[ext_resource type="PackedScene" path="res://scenes/Sounds.tscn" id="Sounds"]
+[ext_resource type="Shader" path="res://models/bricks.gdshader" id="brick_shader"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.78, 0.88, 0.93, 1)
+sky_horizon_color = Color(0.95, 0.96, 0.94, 1)
+ground_horizon_color = Color(0.95, 0.96, 0.94, 1)
+ground_bottom_color = Color(0.95, 0.96, 0.94, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="ShaderMaterial" id="bricks"]
+shader = ExtResource("brick_shader")
+
+[sub_resource type="StandardMaterial3D" id="water"]
+albedo_color = Color(0.12, 0.5, 0.88, 1)
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.42, 0.46, 0.52, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="outer_wall_mesh"]
+material = SubResource("bricks")
+size = Vector3(9, 2.6, 2.6)
+
+[sub_resource type="BoxMesh" id="middle_wall_mesh"]
+material = SubResource("bricks")
+size = Vector3(6.5, 2.6, 2.6)
+
+[sub_resource type="BoxMesh" id="back_wall_mesh"]
+material = SubResource("dark")
+size = Vector3(28, 2.5, 0.2)
+
+[sub_resource type="BoxMesh" id="water_mesh"]
+material = SubResource("water")
+size = Vector3(28, 0.5, 2.4)
+
+[node name="Manhole" type="Node3D" node_paths=PackedStringArray("Cover", "Holes", "Hud", "Sounds")]
+script = ExtResource("script")
+WalkerScene = ExtResource("Walker")
+Cover = NodePath("Cover")
+Holes = [NodePath("UpperLeftHole"), NodePath("UpperRightHole"), NodePath("LowerLeftHole"), NodePath("LowerRightHole")]
+Hud = NodePath("Hud")
+Sounds = NodePath("Sounds")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 6.2, 15)
+rotation = Vector3(-0.1, 0, 0)
+fov = 45.0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, 0.5, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Sky" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="UpperLeftWall" type="MeshInstance3D" parent="."]
+mesh = SubResource("outer_wall_mesh")
+position = Vector3(-10.05, 5.45, 0)
+
+[node name="UpperMiddleWall" type="MeshInstance3D" parent="."]
+mesh = SubResource("middle_wall_mesh")
+position = Vector3(0, 5.45, 0)
+
+[node name="UpperRightWall" type="MeshInstance3D" parent="."]
+mesh = SubResource("outer_wall_mesh")
+position = Vector3(10.05, 5.45, 0)
+
+[node name="UpperBackWall" type="MeshInstance3D" parent="."]
+mesh = SubResource("back_wall_mesh")
+position = Vector3(0, 5.4, -1.4)
+
+[node name="UpperWater" type="MeshInstance3D" parent="."]
+mesh = SubResource("water_mesh")
+position = Vector3(0, 4.4, 0)
+
+[node name="UpperLeftHole" type="Marker3D" parent="."]
+position = Vector3(-4.4, 6.75, 0)
+
+[node name="UpperLeftKey" type="Label3D" parent="."]
+position = Vector3(-6.7, 5.8, 1.35)
+pixel_size = 0.012
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.1, 0.2, 0.3, 1)
+text = "Q"
+font_size = 100
+outline_size = 36
+
+[node name="UpperRightHole" type="Marker3D" parent="."]
+position = Vector3(4.4, 6.75, 0)
+
+[node name="UpperRightKey" type="Label3D" parent="."]
+position = Vector3(6.7, 5.8, 1.35)
+pixel_size = 0.012
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.1, 0.2, 0.3, 1)
+text = "P"
+font_size = 100
+outline_size = 36
+
+[node name="LowerLeftWall" type="MeshInstance3D" parent="."]
+mesh = SubResource("outer_wall_mesh")
+position = Vector3(-10.05, 0.15, 0)
+
+[node name="LowerMiddleWall" type="MeshInstance3D" parent="."]
+mesh = SubResource("middle_wall_mesh")
+position = Vector3(0, 0.15, 0)
+
+[node name="LowerRightWall" type="MeshInstance3D" parent="."]
+mesh = SubResource("outer_wall_mesh")
+position = Vector3(10.05, 0.15, 0)
+
+[node name="LowerBackWall" type="MeshInstance3D" parent="."]
+mesh = SubResource("back_wall_mesh")
+position = Vector3(0, 0.1, -1.4)
+
+[node name="LowerWater" type="MeshInstance3D" parent="."]
+mesh = SubResource("water_mesh")
+position = Vector3(0, -0.9, 0)
+
+[node name="LowerLeftHole" type="Marker3D" parent="."]
+position = Vector3(-4.4, 1.45, 0)
+
+[node name="LowerLeftKey" type="Label3D" parent="."]
+position = Vector3(-6.7, 0.5, 1.35)
+pixel_size = 0.012
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.1, 0.2, 0.3, 1)
+text = "A"
+font_size = 100
+outline_size = 36
+
+[node name="LowerRightHole" type="Marker3D" parent="."]
+position = Vector3(4.4, 1.45, 0)
+
+[node name="LowerRightKey" type="Label3D" parent="."]
+position = Vector3(6.7, 0.5, 1.35)
+pixel_size = 0.012
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.1, 0.2, 0.3, 1)
+text = "L"
+font_size = 100
+outline_size = 36
+
+[node name="Cover" parent="." instance=ExtResource("Cover")]
+position = Vector3(-4.4, 6.75, 0)
+
+[node name="MirroredFigureInsideWall" parent="." instance=ExtResource("Figure")]
+position = Vector3(0, 4.4, 0)
+scale = Vector3(-1, 1, 1)
+
+[node name="Sounds" parent="." instance=ExtResource("Sounds")]
+
+[node name="Hud" parent="." instance=ExtResource("Hud")]
+
+[node name="ModeLabel" parent="Hud"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -640.0
+offset_top = 36.0
+offset_right = -40.0
+offset_bottom = 96.0
+horizontal_alignment = 2

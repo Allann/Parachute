@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/FireGameView.cs" id="script"]
+[ext_resource type="PackedScene" path="res://models/Net.tscn" id="Net"]
+[ext_resource type="PackedScene" path="res://models/Jumper.tscn" id="Jumper"]
+[ext_resource type="PackedScene" path="res://models/Ambulance.tscn" id="Ambulance"]
+[ext_resource type="PackedScene" path="res://models/Building.tscn" id="Building"]
+[ext_resource type="PackedScene" path="res://scenes/Hud.tscn" id="Hud"]
+[ext_resource type="PackedScene" path="res://scenes/Sounds.tscn" id="Sounds"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.78, 0.88, 0.93, 1)
+sky_horizon_color = Color(0.95, 0.96, 0.94, 1)
+ground_horizon_color = Color(0.95, 0.96, 0.94, 1)
+ground_bottom_color = Color(0.95, 0.96, 0.94, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="grass"]
+albedo_color = Color(0.62, 0.76, 0.5, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="street"]
+albedo_color = Color(0.7, 0.71, 0.73, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="ground_mesh"]
+material = SubResource("grass")
+size = Vector3(80, 0.2, 40)
+
+[sub_resource type="BoxMesh" id="road_mesh"]
+material = SubResource("street")
+size = Vector3(80, 0.04, 5)
+
+[node name="Fire" type="Node3D" node_paths=PackedStringArray("Net", "Ambulance", "Ledges", "NetLanding", "AmbulanceLanding", "Hud", "Sounds")]
+script = ExtResource("script")
+JumperScene = ExtResource("Jumper")
+Net = NodePath("Net")
+Ambulance = NodePath("Ambulance")
+Ledges = [NodePath("TopLedge"), NodePath("LowerLedge")]
+NetLanding = NodePath("NetLanding")
+AmbulanceLanding = NodePath("AmbulanceLanding")
+Hud = NodePath("Hud")
+Sounds = NodePath("Sounds")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 5.2, 15)
+rotation = Vector3(-0.06, 0, 0)
+fov = 45.0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, 0.5, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Sky" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("ground_mesh")
+position = Vector3(0, -0.1, -10)
+
+[node name="Street" type="MeshInstance3D" parent="."]
+mesh = SubResource("road_mesh")
+position = Vector3(0, 0.01, 0.8)
+
+[node name="Building" parent="." instance=ExtResource("Building")]
+position = Vector3(-7.5, 0, -0.5)
+
+[node name="Ambulance" parent="." instance=ExtResource("Ambulance")]
+position = Vector3(8, 0, -1)
+
+[node name="Net" parent="." instance=ExtResource("Net")]
+position = Vector3(-4.5, 0, 0)
+
+[node name="TopLedge" type="Marker3D" parent="."]
+position = Vector3(-6.9, 8.05, 0)
+
+[node name="LowerLedge" type="Marker3D" parent="."]
+position = Vector3(-6.9, 5.15, 0)
+
+[node name="NetLanding" type="Marker3D" parent="."]
+position = Vector3(0, 2.15, 0)
+
+[node name="AmbulanceLanding" type="Marker3D" parent="."]
+position = Vector3(8, 3.3, -1)
+
+[node name="Sounds" parent="." instance=ExtResource("Sounds")]
+
+[node name="Hud" parent="." instance=ExtResource("Hud")]
