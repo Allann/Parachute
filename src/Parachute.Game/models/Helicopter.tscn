@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/HelicopterView.cs" id="script"]
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.035, 0.035, 0.045, 1)
+roughness = 0.6
+rim_enabled = true
+rim = 0.5
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.95, 0.95, 0.92, 1)
+roughness = 0.6
+
+[sub_resource type="CapsuleMesh" id="fuselage"]
+material = SubResource("ink")
+radius = 0.75
+height = 4.6
+
+[sub_resource type="CapsuleMesh" id="pylon"]
+material = SubResource("ink")
+radius = 0.5
+height = 2.0
+
+[sub_resource type="BoxMesh" id="window"]
+material = SubResource("white")
+size = Vector3(0.26, 0.42, 0.06)
+
+[sub_resource type="BoxMesh" id="cockpit"]
+material = SubResource("white")
+size = Vector3(0.7, 0.36, 0.06)
+
+[sub_resource type="CylinderMesh" id="mast"]
+material = SubResource("ink")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.6
+
+[sub_resource type="BoxMesh" id="blade"]
+material = SubResource("ink")
+size = Vector3(3.5, 0.05, 0.2)
+
+[sub_resource type="TorusMesh" id="tyre"]
+material = SubResource("ink")
+inner_radius = 0.1
+outer_radius = 0.24
+
+[sub_resource type="CylinderMesh" id="hub"]
+material = SubResource("white")
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.1
+
+[node name="Helicopter" type="Node3D" node_paths=PackedStringArray("FrontRotor", "RearRotor")]
+script = ExtResource("script")
+FrontRotor = NodePath("FrontRotor")
+RearRotor = NodePath("RearRotor")
+
+[node name="Fuselage" type="MeshInstance3D" parent="."]
+mesh = SubResource("fuselage")
+rotation = Vector3(0, 0, 1.571)
+scale = Vector3(1, 1, 0.9)
+
+[node name="RearPylon" type="MeshInstance3D" parent="."]
+mesh = SubResource("pylon")
+position = Vector3(-1.6, 0.6, 0)
+rotation = Vector3(0, 0, -0.12)
+scale = Vector3(1.1, 1, 0.8)
+
+[node name="FrontPylon" type="MeshInstance3D" parent="."]
+mesh = SubResource("pylon")
+position = Vector3(1.2, 0.3, 0)
+rotation = Vector3(0, 0, 0.1)
+scale = Vector3(1.1, 0.9, 0.8)
+
+[node name="Window1" type="MeshInstance3D" parent="."]
+mesh = SubResource("window")
+position = Vector3(-1.35, 0.08, 0.68)
+
+[node name="Window2" type="MeshInstance3D" parent="."]
+mesh = SubResource("window")
+position = Vector3(-0.83, 0.08, 0.68)
+
+[node name="Window3" type="MeshInstance3D" parent="."]
+mesh = SubResource("window")
+position = Vector3(-0.31, 0.08, 0.68)
+
+[node name="Window4" type="MeshInstance3D" parent="."]
+mesh = SubResource("window")
+position = Vector3(0.21, 0.08, 0.68)
+
+[node name="Cockpit" type="MeshInstance3D" parent="."]
+mesh = SubResource("cockpit")
+position = Vector3(1.2, 0.32, 0.67)
+
+[node name="RearWheel" type="Node3D" parent="."]
+position = Vector3(-1.3, -0.9, 0.45)
+rotation = Vector3(1.571, 0, 0)
+
+[node name="Tyre" type="MeshInstance3D" parent="RearWheel"]
+mesh = SubResource("tyre")
+
+[node name="Hub" type="MeshInstance3D" parent="RearWheel"]
+mesh = SubResource("hub")
+
+[node name="FrontWheel" type="Node3D" parent="."]
+position = Vector3(1.2, -0.9, 0.45)
+rotation = Vector3(1.571, 0, 0)
+
+[node name="Tyre" type="MeshInstance3D" parent="FrontWheel"]
+mesh = SubResource("tyre")
+
+[node name="Hub" type="MeshInstance3D" parent="FrontWheel"]
+mesh = SubResource("hub")
+
+[node name="RearMast" type="MeshInstance3D" parent="."]
+mesh = SubResource("mast")
+position = Vector3(-1.65, 1.55, 0)
+
+[node name="RearRotor" type="Node3D" parent="."]
+position = Vector3(-1.65, 1.8, 0)
+
+[node name="BladeA" type="MeshInstance3D" parent="RearRotor"]
+mesh = SubResource("blade")
+
+[node name="BladeB" type="MeshInstance3D" parent="RearRotor"]
+mesh = SubResource("blade")
+rotation = Vector3(0, 1.571, 0)
+
+[node name="FrontMast" type="MeshInstance3D" parent="."]
+mesh = SubResource("mast")
+position = Vector3(1.25, 1.15, 0)
+
+[node name="FrontRotor" type="Node3D" parent="."]
+position = Vector3(1.25, 1.4, 0)
+
+[node name="BladeA" type="MeshInstance3D" parent="FrontRotor"]
+mesh = SubResource("blade")
+
+[node name="BladeB" type="MeshInstance3D" parent="FrontRotor"]
+mesh = SubResource("blade")
+rotation = Vector3(0, 1.571, 0)

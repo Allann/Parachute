@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/SharkView.cs" id="script"]
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.035, 0.035, 0.045, 1)
+roughness = 0.6
+rim_enabled = true
+rim = 0.5
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.95, 0.95, 0.92, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="body"]
+material = SubResource("ink")
+radius = 1.0
+height = 2.0
+
+[sub_resource type="PrismMesh" id="fin"]
+material = SubResource("ink")
+left_to_right = 0.9
+size = Vector3(0.9, 0.9, 0.12)
+
+[sub_resource type="CapsuleMesh" id="jaw"]
+material = SubResource("ink")
+radius = 0.32
+height = 1.5
+
+[sub_resource type="CylinderMesh" id="tooth"]
+material = SubResource("white")
+top_radius = 0.0
+bottom_radius = 0.08
+height = 0.2
+
+[sub_resource type="SphereMesh" id="eye"]
+material = SubResource("white")
+radius = 0.08
+height = 0.16
+
+[node name="Shark" type="Node3D" node_paths=PackedStringArray("UpperJaw", "LowerJaw")]
+script = ExtResource("script")
+UpperJaw = NodePath("UpperJaw")
+LowerJaw = NodePath("LowerJaw")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("body")
+position = Vector3(0.3, -0.55, 0)
+scale = Vector3(1.7, 0.55, 0.55)
+
+[node name="DorsalFin" type="MeshInstance3D" parent="."]
+mesh = SubResource("fin")
+position = Vector3(0.3, 0.3, 0)
+
+[node name="TailFin" type="MeshInstance3D" parent="."]
+mesh = SubResource("fin")
+position = Vector3(2.1, -0.05, 0)
+scale = Vector3(0.9, 1.1, 1)
+
+[node name="UpperJaw" type="Node3D" parent="."]
+position = Vector3(-0.8, -0.4, 0)
+
+[node name="Jaw" type="MeshInstance3D" parent="UpperJaw"]
+mesh = SubResource("jaw")
+position = Vector3(-0.6, 0, 0)
+rotation = Vector3(0, 0, 1.571)
+scale = Vector3(0.6, 1, 1.1)
+
+[node name="Tooth1" type="MeshInstance3D" parent="UpperJaw"]
+mesh = SubResource("tooth")
+position = Vector3(-0.35, -0.24, 0.2)
+rotation = Vector3(3.142, 0, 0)
+
+[node name="Tooth2" type="MeshInstance3D" parent="UpperJaw"]
+mesh = SubResource("tooth")
+position = Vector3(-0.55, -0.24, 0.2)
+rotation = Vector3(3.142, 0, 0)
+
+[node name="Tooth3" type="MeshInstance3D" parent="UpperJaw"]
+mesh = SubResource("tooth")
+position = Vector3(-0.75, -0.24, 0.2)
+rotation = Vector3(3.142, 0, 0)
+
+[node name="Tooth4" type="MeshInstance3D" parent="UpperJaw"]
+mesh = SubResource("tooth")
+position = Vector3(-0.95, -0.24, 0.2)
+rotation = Vector3(3.142, 0, 0)
+
+[node name="Tooth5" type="MeshInstance3D" parent="UpperJaw"]
+mesh = SubResource("tooth")
+position = Vector3(-1.15, -0.24, 0.2)
+rotation = Vector3(3.142, 0, 0)
+
+[node name="LowerJaw" type="Node3D" parent="."]
+position = Vector3(-0.8, -0.7, 0)
+
+[node name="Jaw" type="MeshInstance3D" parent="LowerJaw"]
+mesh = SubResource("jaw")
+position = Vector3(-0.6, 0, 0)
+rotation = Vector3(0, 0, 1.571)
+scale = Vector3(0.6, 1, 1.1)
+
+[node name="Tooth1" type="MeshInstance3D" parent="LowerJaw"]
+mesh = SubResource("tooth")
+position = Vector3(-0.35, 0.24, 0.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="Tooth2" type="MeshInstance3D" parent="LowerJaw"]
+mesh = SubResource("tooth")
+position = Vector3(-0.55, 0.24, 0.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="Tooth3" type="MeshInstance3D" parent="LowerJaw"]
+mesh = SubResource("tooth")
+position = Vector3(-0.75, 0.24, 0.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="Tooth4" type="MeshInstance3D" parent="LowerJaw"]
+mesh = SubResource("tooth")
+position = Vector3(-0.95, 0.24, 0.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="Tooth5" type="MeshInstance3D" parent="LowerJaw"]
+mesh = SubResource("tooth")
+position = Vector3(-1.15, 0.24, 0.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="Eye" type="MeshInstance3D" parent="UpperJaw"]
+mesh = SubResource("eye")
+position = Vector3(-0.15, 0.15, 0.32)

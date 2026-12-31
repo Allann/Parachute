@@ -1,0 +1,365 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/BoatView.cs" id="script"]
+[ext_resource type="PackedScene" path="res://models/Figure.tscn" id="Figure"]
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.035, 0.035, 0.045, 1)
+roughness = 0.6
+rim_enabled = true
+rim = 0.5
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.95, 0.95, 0.92, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="hull"]
+material = SubResource("ink")
+radius = 1.0
+height = 1.0
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="deck"]
+material = SubResource("ink")
+top_radius = 0.95
+bottom_radius = 0.95
+height = 0.04
+
+[sub_resource type="TorusMesh" id="rim"]
+material = SubResource("white")
+inner_radius = 0.95
+outer_radius = 1.02
+
+[sub_resource type="CylinderMesh" id="oar"]
+material = SubResource("ink")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 1.7
+
+[sub_resource type="CapsuleMesh" id="blade"]
+material = SubResource("ink")
+radius = 0.15
+height = 0.7
+
+[sub_resource type="Animation" id="idle"]
+resource_name = "Idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rower/Figure/Head:rotation:z")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0524, -0.0698, 0.0524]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rower/Oar:rotation:z")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.1396, 0.2094, 0.1396]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rower:rotation:z")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.1396, -0.1745, -0.1396]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rower/Figure/ArmLeft:rotation:z")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.6109, 0.6981, 0.6109]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rower/Figure/ArmLeft/Lower:rotation:z")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.7854, 0.6981, 0.7854]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rower/Figure/ArmRight:rotation:z")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.8727, 0.9599, 0.8727]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Rower/Figure/ArmRight/Lower:rotation:z")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.6981, 0.6109, 0.6981]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Rower/Figure/LegLeft:rotation:z")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.2618, -0.2618, -0.2618]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Rower/Figure/LegLeft/Lower:rotation:z")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-1.2217, -1.2217, -1.2217]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Rower/Figure/LegRight:rotation:z")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.3090, 1.3090, 1.3090]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Rower/Figure/LegRight/Lower:rotation:z")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-1.7453, -1.7453, -1.7453]
+}
+
+[sub_resource type="Animation" id="row"]
+resource_name = "Row"
+length = 0.36
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rower/Figure/Head:rotation:z")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0000, -0.2094, 0.1745, 0.0000]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rower/Oar:rotation:z")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.1396, 0.8378, -0.6981, 0.1396]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rower:rotation:z")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-0.1396, -0.4189, 0.1396, -0.1396]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rower/Figure/ArmLeft:rotation:z")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.6109, 1.1345, -0.1745, 0.6109]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rower/Figure/ArmLeft/Lower:rotation:z")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.7854, 0.6109, 1.2217, 0.7854]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rower/Figure/ArmRight:rotation:z")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.8727, 1.3963, 0.1745, 0.8727]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Rower/Figure/ArmRight/Lower:rotation:z")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.6981, 0.3491, 1.2217, 0.6981]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Rower/Figure/LegLeft:rotation:z")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-0.2618, -0.0873, -0.4363, -0.2618]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Rower/Figure/LegLeft/Lower:rotation:z")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-1.2217, -1.3963, -1.0472, -1.2217]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Rower/Figure/LegRight:rotation:z")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.3090, 1.3090, 1.3090, 1.3090]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Rower/Figure/LegRight/Lower:rotation:z")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-1.7453, -1.7453, -1.7453, -1.7453]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"Idle": SubResource("idle"),
+&"Row": SubResource("row")
+}
+
+[node name="Boat" type="Node3D" node_paths=PackedStringArray("Animations")]
+script = ExtResource("script")
+Animations = NodePath("AnimationPlayer")
+
+[node name="Hull" type="MeshInstance3D" parent="."]
+mesh = SubResource("hull")
+position = Vector3(-0.55, 0.4, 0)
+rotation = Vector3(3.142, 0, 0)
+scale = Vector3(2.15, 0.6, 0.65)
+
+[node name="Deck" type="MeshInstance3D" parent="."]
+mesh = SubResource("deck")
+position = Vector3(-0.55, 0.4, 0)
+scale = Vector3(2.15, 1, 0.65)
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+mesh = SubResource("rim")
+position = Vector3(-0.55, 0.42, 0)
+scale = Vector3(2.15, 0.6, 0.65)
+
+[node name="Rower" type="Node3D" parent="."]
+position = Vector3(-1.95, 0.42, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="Figure" parent="Rower" instance=ExtResource("Figure")]
+position = Vector3(0, -0.2, 0)
+
+[node name="Oar" type="Node3D" parent="Rower"]
+position = Vector3(0.42, 0.45, 0.5)
+
+[node name="Shaft" type="MeshInstance3D" parent="Rower/Oar"]
+mesh = SubResource("oar")
+position = Vector3(0, -0.35, 0)
+
+[node name="Blade" type="MeshInstance3D" parent="Rower/Oar"]
+mesh = SubResource("blade")
+position = Vector3(0, -1.2, 0)
+scale = Vector3(1, 1, 0.35)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}
