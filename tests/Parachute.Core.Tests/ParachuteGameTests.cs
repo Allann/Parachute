@@ -4,14 +4,14 @@ public class ParachuteGameTests
 {
     // One-second ticks and a two-step fall keep the timing easy to follow:
     // the first parachutist jumps at 1s and lands at 3s, the second lands at 4s, and so on.
-    private static readonly GameRules SimpleRules = new()
+    private static readonly ParachuteRules SimpleRules = new()
     {
         FallSteps = 2,
         StartingTickSeconds = 1,
         FastestTickSeconds = 1,
     };
 
-    private static ParachuteGame StartGame(GameRules rules, params Lane[] drops)
+    private static ParachuteGame StartGame(ParachuteRules rules, params Lane[] drops)
     {
         var game = new ParachuteGame(rules, new ScriptedDropSchedule(drops));
         game.Start(GameMode.GameA);
@@ -207,7 +207,7 @@ public class ParachuteGameTests
         var rules = new GameRules();
 
         // Act
-        var tickSeconds = rules.GetTickSeconds(score, difficulty);
+        var tickSeconds = rules.GetTickSeconds(score, GameMode.GameA, difficulty);
 
         // Assert
         Assert.Equal(expectedSeconds, tickSeconds, precision: 6);

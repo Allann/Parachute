@@ -2,6 +2,8 @@ namespace Parachute.Core.Tests;
 
 public class HighScoresTests
 {
+    private static readonly GameChoice ParachuteGameA = new(GameTitle.Parachute, GameMode.GameA, Difficulty.Normal);
+
     [Theory]
     [InlineData(11, true, 11)]
     [InlineData(10, false, 10)]
@@ -10,40 +12,28 @@ public class HighScoresTests
     {
         // Arrange
         var highScores = new HighScores();
-        highScores.TryBeat(GameMode.GameA, Difficulty.Normal, 10);
+        highScores.TryBeat(ParachuteGameA, 10);
 
         // Act
-        var isNewBest = highScores.TryBeat(GameMode.GameA, Difficulty.Normal, score);
+        var isNewBest = highScores.TryBeat(ParachuteGameA, score);
 
         // Assert
         Assert.Equal(expectedIsNewBest, isNewBest);
-        Assert.Equal(expectedBest, highScores.GetBest(GameMode.GameA, Difficulty.Normal));
+        Assert.Equal(expectedBest, highScores.GetBest(ParachuteGameA));
     }
 
     [Fact]
-    public void TryBeat_GameA_LeavesGameBAlone()
+    public void TryBeat_OneKindOfGame_LeavesAllOthersAlone()
     {
         // Arrange
         var highScores = new HighScores();
 
         // Act
-        highScores.TryBeat(GameMode.GameA, Difficulty.Normal, 10);
+        highScores.TryBeat(ParachuteGameA, 10);
 
         // Assert
-        Assert.Equal(0, highScores.GetBest(GameMode.GameB, Difficulty.Normal));
-    }
-
-    [Fact]
-    public void TryBeat_KidsMode_LeavesNormalAlone()
-    {
-        // Arrange
-        var highScores = new HighScores();
-
-        // Act
-        highScores.TryBeat(GameMode.GameA, Difficulty.Kids, 10);
-
-        // Assert
-        Assert.Equal(10, highScores.GetBest(GameMode.GameA, Difficulty.Kids));
-        Assert.Equal(0, highScores.GetBest(GameMode.GameA, Difficulty.Normal));
+        var otherChoices = GameChoice.All.Where(choice => choice != ParachuteGameA).ToList();
+        Assert.NotEmpty(otherChoices);
+        Assert.All(otherChoices, choice => Assert.Equal(0, highScores.GetBest(choice)));
     }
 }

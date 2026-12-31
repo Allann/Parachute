@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/GameCard.cs" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(1, 1, 1, 0.55)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(1, 1, 1, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="chosen"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.85, 0.12, 0.1, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="GameCard" type="Button" node_paths=PackedStringArray("Picture", "NameLabel", "GoalLabel", "BestLabel")]
+custom_minimum_size = Vector2(296, 306)
+focus_mode = 0
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("chosen")
+theme_override_styles/hover_pressed = SubResource("chosen")
+toggle_mode = true
+script = ExtResource("script")
+Picture = NodePath("Contents/Picture")
+NameLabel = NodePath("Contents/NameLabel")
+GoalLabel = NodePath("Contents/GoalLabel")
+BestLabel = NodePath("Contents/BestLabel")
+
+[node name="Contents" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -10.0
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="Contents"]
+custom_minimum_size = Vector2(272, 153)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="NameLabel" type="Label" parent="Contents"]
+theme_override_colors/font_color = Color(0.1, 0.2, 0.3, 1)
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="GoalLabel" type="Label" parent="Contents"]
+theme_override_colors/font_color = Color(0.1, 0.2, 0.3, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="BestLabel" type="Label" parent="Contents"]
+theme_override_colors/font_color = Color(0.7, 0.1, 0.08, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1

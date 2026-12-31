@@ -1,12 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/GameView.cs" id="game_view"]
-[ext_resource type="Script" path="res://scripts/Hud.cs" id="hud"]
-[ext_resource type="Script" path="res://scripts/SoundEffects.cs" id="sound_effects"]
-[ext_resource type="AudioStream" path="res://sounds/step.wav" id="step_sound"]
-[ext_resource type="AudioStream" path="res://sounds/catch.wav" id="catch_sound"]
-[ext_resource type="AudioStream" path="res://sounds/miss.wav" id="miss_sound"]
-[ext_resource type="AudioStream" path="res://sounds/game_over.wav" id="game_over_sound"]
+[ext_resource type="Script" path="res://scripts/ParachuteGameView.cs" id="game_view"]
+[ext_resource type="PackedScene" path="res://models/Figure.tscn" id="Figure"]
+[ext_resource type="PackedScene" path="res://scenes/Hud.tscn" id="Hud"]
+[ext_resource type="PackedScene" path="res://scenes/Sounds.tscn" id="Sounds"]
 [ext_resource type="Shader" path="res://models/water.gdshader" id="water_shader"]
 [ext_resource type="PackedScene" path="res://models/Boat.tscn" id="Boat"]
 [ext_resource type="PackedScene" path="res://models/Parachutist.tscn" id="Parachutist"]
@@ -40,17 +37,6 @@ size = Vector2(120, 80)
 subdivide_width = 240
 subdivide_depth = 160
 
-[sub_resource type="LabelSettings" id="big_text"]
-font_size = 56
-outline_size = 12
-outline_color = Color(0.1, 0.2, 0.3, 1)
-
-[sub_resource type="LabelSettings" id="message_text"]
-line_spacing = 8.0
-font_size = 40
-outline_size = 12
-outline_color = Color(0.1, 0.2, 0.3, 1)
-
 [sub_resource type="Curve3D" id="left_path"]
 _data = {
 "points": PackedVector3Array(0.6, -0.2333, 0, -0.6, 0.2333, 0, 6.2, 6.9, 0, 0.65, -0.1083, 0, -0.65, 0.1083, 0, 4.4, 7.6, 0, 0.7, 0.1167, 0, -0.7, -0.1167, 0, 2.3, 7.55, 0, 0.6333, 0.275, 0, -0.6333, -0.275, 0, 0.2, 6.9, 0, 0.4667, 0.3667, 0, -0.4667, -0.3667, 0, -1.5, 5.9, 0, 0.3333, 0.4167, 0, -0.3333, -0.4167, 0, -2.6, 4.7, 0, 0.25, 0.4333, 0, -0.25, -0.4333, 0, -3.5, 3.4, 0, 0.1667, 0.4917, 0, -0.1667, -0.4917, 0, -4.1, 2.1, 0, 0.1333, 0.55, 0, -0.1333, -0.55, 0, -4.5, 0.45, 0),
@@ -79,7 +65,7 @@ _data = {
 }
 point_count = 9
 
-[node name="Main" type="Node3D" node_paths=PackedStringArray("Boat", "Hud", "Sounds", "FallPaths", "TreePath", "Beaches")]
+[node name="Parachute" type="Node3D" node_paths=PackedStringArray("Boat", "Hud", "Sounds", "FallPaths", "TreePath", "Beaches")]
 script = ExtResource("game_view")
 ParachutistScene = ExtResource("Parachutist")
 SharkScene = ExtResource("Shark")
@@ -126,67 +112,16 @@ position = Vector3(7.8, 8.2, 0)
 
 [node name="Boat" parent="." instance=ExtResource("Boat")]
 
-[node name="Sounds" type="Node" parent="." node_paths=PackedStringArray("Step", "Catch", "Miss", "GameOver")]
-script = ExtResource("sound_effects")
-Step = NodePath("Step")
-Catch = NodePath("Catch")
-Miss = NodePath("Miss")
-GameOver = NodePath("GameOver")
+[node name="MirroredFigureUnderWater" parent="." instance=ExtResource("Figure")]
+position = Vector3(0, -2.5, -8)
+scale = Vector3(-1, 1, 1)
 
-[node name="Step" type="AudioStreamPlayer" parent="Sounds"]
-stream = ExtResource("step_sound")
-volume_db = -2.5
+[node name="ParachutistUnderWater" parent="." instance=ExtResource("Parachutist")]
+position = Vector3(0, -6, -20)
 
-[node name="Catch" type="AudioStreamPlayer" parent="Sounds"]
-stream = ExtResource("catch_sound")
-volume_db = -2.5
+[node name="Sounds" parent="." instance=ExtResource("Sounds")]
 
-[node name="Miss" type="AudioStreamPlayer" parent="Sounds"]
-stream = ExtResource("miss_sound")
-volume_db = -2.5
-
-[node name="GameOver" type="AudioStreamPlayer" parent="Sounds"]
-stream = ExtResource("game_over_sound")
-volume_db = -2.5
-
-[node name="Hud" type="CanvasLayer" parent="." node_paths=PackedStringArray("ScoreLabel", "MissesLabel", "ModeLabel", "MessageLabel")]
-script = ExtResource("hud")
-ScoreLabel = NodePath("ScoreLabel")
-MissesLabel = NodePath("MissesLabel")
-ModeLabel = NodePath("ModeLabel")
-MessageLabel = NodePath("MessageLabel")
-
-[node name="ScoreLabel" type="Label" parent="Hud"]
-offset_left = 40.0
-offset_top = 24.0
-offset_right = 400.0
-offset_bottom = 104.0
-label_settings = SubResource("big_text")
-
-[node name="MissesLabel" type="Label" parent="Hud"]
-offset_left = 40.0
-offset_top = 104.0
-offset_right = 400.0
-offset_bottom = 164.0
-label_settings = SubResource("message_text")
-
-[node name="ModeLabel" type="Label" parent="Hud"]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = -80.0
-offset_right = 700.0
-offset_bottom = -20.0
-label_settings = SubResource("message_text")
-
-[node name="MessageLabel" type="Label" parent="Hud"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-label_settings = SubResource("message_text")
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Hud" parent="." instance=ExtResource("Hud")]
 
 [node name="FallPaths" type="Node3D" parent="."]
 

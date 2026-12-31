@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/JumperView.cs" id="script"]
+[ext_resource type="PackedScene" path="res://models/Figure.tscn" id="Figure"]
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.95, 0.95, 0.92, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(1, 0.8, 0.2, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.8, 0.55, 0.1, 1)
+
+[sub_resource type="TorusMesh" id="halo_mesh"]
+material = SubResource("gold")
+inner_radius = 0.26
+outer_radius = 0.36
+
+[sub_resource type="StandardMaterial3D" id="feather"]
+albedo_color = Color(0.55, 0.76, 0.96, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="wing_mesh"]
+material = SubResource("feather")
+radius = 0.5
+height = 1
+
+[node name="Jumper" type="Node3D" node_paths=PackedStringArray("Pivot", "Figure", "AngelParts")]
+script = ExtResource("script")
+Pivot = NodePath("Pivot")
+Figure = NodePath("Pivot/Figure")
+AngelParts = NodePath("Pivot/AngelParts")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Figure" parent="Pivot" instance=ExtResource("Figure")]
+position = Vector3(0, -1.05, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="AngelParts" type="Node3D" parent="Pivot"]
+visible = false
+
+[node name="Halo" type="MeshInstance3D" parent="Pivot/AngelParts"]
+mesh = SubResource("halo_mesh")
+position = Vector3(0, 1.35, 0)
+rotation = Vector3(0.25, 0, 0)
+
+[node name="LeftWing" type="MeshInstance3D" parent="Pivot/AngelParts"]
+mesh = SubResource("wing_mesh")
+position = Vector3(-0.65, 0.25, -0.25)
+rotation = Vector3(0, 0, 0.7)
+scale = Vector3(0.55, 1.2, 0.2)
+
+[node name="RightWing" type="MeshInstance3D" parent="Pivot/AngelParts"]
+mesh = SubResource("wing_mesh")
+position = Vector3(0.65, 0.25, -0.25)
+rotation = Vector3(0, 0, -0.7)
+scale = Vector3(0.55, 1.2, 0.2)

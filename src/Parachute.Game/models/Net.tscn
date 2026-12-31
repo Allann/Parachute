@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/NetView.cs" id="script"]
+[ext_resource type="PackedScene" path="res://models/Figure.tscn" id="Figure"]
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.035, 0.035, 0.045, 1)
+roughness = 0.6
+rim_enabled = true
+rim = 0.5
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.95, 0.95, 0.92, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(0.85, 0.12, 0.1, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="helmet_mesh"]
+material = SubResource("red")
+radius = 0.41
+height = 0.42
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="brim_mesh"]
+material = SubResource("red")
+top_radius = 0.52
+bottom_radius = 0.52
+height = 0.06
+
+[sub_resource type="CylinderMesh" id="cloth_mesh"]
+material = SubResource("white")
+top_radius = 1
+bottom_radius = 0.9
+height = 0.08
+
+[sub_resource type="TorusMesh" id="rim_mesh"]
+material = SubResource("red")
+inner_radius = 0.95
+outer_radius = 1.1
+
+[node name="Net" type="Node3D" node_paths=PackedStringArray("LeftFireman", "RightFireman", "Net")]
+script = ExtResource("script")
+LeftFireman = NodePath("LeftFireman")
+RightFireman = NodePath("RightFireman")
+Net = NodePath("Net")
+
+[node name="LeftFireman" parent="." instance=ExtResource("Figure")]
+position = Vector3(-1.95, 0.05, 0)
+scale = Vector3(1.25, 1.25, 1.25)
+
+[node name="Helmet" type="MeshInstance3D" parent="LeftFireman"]
+mesh = SubResource("helmet_mesh")
+position = Vector3(0, 1.46, 0)
+
+[node name="Brim" type="MeshInstance3D" parent="LeftFireman"]
+mesh = SubResource("brim_mesh")
+position = Vector3(-0.06, 1.47, 0)
+
+[node name="ArmLeft" parent="LeftFireman"]
+rotation = Vector3(0, 0, 1.2)
+
+[node name="ArmRight" parent="LeftFireman"]
+rotation = Vector3(0, 0, 1.2)
+
+[node name="RightFireman" parent="." instance=ExtResource("Figure")]
+position = Vector3(1.95, 0.05, 0)
+scale = Vector3(-1.25, 1.25, 1.25)
+
+[node name="Helmet" type="MeshInstance3D" parent="RightFireman"]
+mesh = SubResource("helmet_mesh")
+position = Vector3(0, 1.46, 0)
+
+[node name="Brim" type="MeshInstance3D" parent="RightFireman"]
+mesh = SubResource("brim_mesh")
+position = Vector3(-0.06, 1.47, 0)
+
+[node name="ArmLeft" parent="RightFireman"]
+rotation = Vector3(0, 0, 1.2)
+
+[node name="ArmRight" parent="RightFireman"]
+rotation = Vector3(0, 0, 1.2)
+
+[node name="Net" type="Node3D" parent="."]
+position = Vector3(0, 1.1, 0)
+
+[node name="Cloth" type="MeshInstance3D" parent="Net"]
+mesh = SubResource("cloth_mesh")
+scale = Vector3(1, 1, 0.7)
+
+[node name="Rim" type="MeshInstance3D" parent="Net"]
+mesh = SubResource("rim_mesh")
+scale = Vector3(1, 0.8, 0.7)

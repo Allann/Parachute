@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/SoundEffects.cs" id="sound_effects"]
+[ext_resource type="AudioStream" path="res://sounds/step.wav" id="step_sound"]
+[ext_resource type="AudioStream" path="res://sounds/catch.wav" id="catch_sound"]
+[ext_resource type="AudioStream" path="res://sounds/miss.wav" id="miss_sound"]
+[ext_resource type="AudioStream" path="res://sounds/game_over.wav" id="game_over_sound"]
+
+[node name="Sounds" type="Node" node_paths=PackedStringArray("Step", "Catch", "Bounce", "Miss", "GameOver")]
+script = ExtResource("sound_effects")
+Step = NodePath("Step")
+Catch = NodePath("Catch")
+Bounce = NodePath("Bounce")
+Miss = NodePath("Miss")
+GameOver = NodePath("GameOver")
+
+[node name="Step" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("step_sound")
+volume_db = -2.5
+
+[node name="Catch" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("catch_sound")
+volume_db = -2.5
+
+[node name="Bounce" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("catch_sound")
+volume_db = -2.5
+pitch_scale = 0.7
+
+[node name="Miss" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("miss_sound")
+volume_db = -2.5
+
+[node name="GameOver" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("game_over_sound")
+volume_db = -2.5

@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/TitleScreen.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/GameCard.tscn" id="GameCard"]
+
+[sub_resource type="StyleBoxFlat" id="dark"]
+bg_color = Color(0.1, 0.2, 0.3, 1)
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="dark_hover"]
+bg_color = Color(0.17, 0.32, 0.47, 1)
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="red"]
+bg_color = Color(0.85, 0.12, 0.1, 1)
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="grey"]
+bg_color = Color(0.42, 0.5, 0.57, 1)
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="grey_hover"]
+bg_color = Color(0.5, 0.58, 0.65, 1)
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Title" type="Control" node_paths=PackedStringArray("Cards", "GameAButton", "GameBButton", "KidsButton", "DetailsLabel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+CardScene = ExtResource("GameCard")
+Cards = NodePath("Contents/Cards")
+GameAButton = NodePath("Contents/Buttons/GameAButton")
+GameBButton = NodePath("Contents/Buttons/GameBButton")
+KidsButton = NodePath("Contents/Buttons/KidsButton")
+DetailsLabel = NodePath("Contents/DetailsLabel")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.72, 0.85, 0.93, 1)
+
+[node name="Contents" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Heading" type="Label" parent="Contents"]
+theme_override_colors/font_color = Color(0.1, 0.2, 0.3, 1)
+theme_override_font_sizes/font_size = 48
+text = "CHOOSE A GAME"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Contents"]
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="DetailsLabel" type="Label" parent="Contents"]
+theme_override_colors/font_color = Color(0.1, 0.2, 0.3, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Contents"]
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="GameAButton" type="Button" parent="Contents/Buttons"]
+custom_minimum_size = Vector2(260, 0)
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("dark")
+theme_override_styles/hover = SubResource("dark_hover")
+theme_override_styles/pressed = SubResource("red")
+theme_override_styles/hover_pressed = SubResource("red")
+text = "1   GAME A"
+
+[node name="GameBButton" type="Button" parent="Contents/Buttons"]
+custom_minimum_size = Vector2(260, 0)
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("dark")
+theme_override_styles/hover = SubResource("dark_hover")
+theme_override_styles/pressed = SubResource("red")
+theme_override_styles/hover_pressed = SubResource("red")
+text = "2   GAME B"
+
+[node name="KidsButton" type="Button" parent="Contents/Buttons"]
+custom_minimum_size = Vector2(340, 0)
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("grey")
+theme_override_styles/hover = SubResource("grey_hover")
+theme_override_styles/pressed = SubResource("red")
+theme_override_styles/hover_pressed = SubResource("red")
+toggle_mode = true
+text = "K   KIDS MODE OFF"
+
+[node name="Hint" type="Label" parent="Contents"]
+theme_override_colors/font_color = Color(0.1, 0.2, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "Left / Right to choose     M  sound     Esc  quit"
+horizontal_alignment = 1

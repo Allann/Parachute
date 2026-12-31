@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Parachute"
-run/main_scene="res://scenes/Main.tscn"
+run/main_scene="res://scenes/Title.tscn"
 config/features=PackedStringArray("4.8", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -243,9 +243,25 @@ toggle_kids_mode={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"physical_keycode":75)]
 }
-quit_game={
+go_back={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"physical_keycode":4194305)]
+}
+cover_upper_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":81), Object(InputEventKey,"physical_keycode":4194445)]
+}
+cover_upper_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":80), Object(InputEventKey,"physical_keycode":4194447)]
+}
+cover_lower_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":65), Object(InputEventKey,"physical_keycode":4194439)]
+}
+cover_lower_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":76), Object(InputEventKey,"physical_keycode":4194441)]
 }
 
 [rendering]

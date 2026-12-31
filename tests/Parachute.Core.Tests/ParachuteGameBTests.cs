@@ -1,10 +1,10 @@
 namespace Parachute.Core.Tests;
 
-public class GameBTests
+public class ParachuteGameBTests
 {
     // One-second ticks. The first parachutist jumps at 1s, reaches the tree at 2s, and
     // would land at 3s if the tree were not in the way.
-    private static readonly GameRules SimpleRules = new()
+    private static readonly ParachuteRules SimpleRules = new()
     {
         FallSteps = 2,
         SnagStep = 1,
@@ -12,7 +12,7 @@ public class GameBTests
         FastestTickSeconds = 1,
     };
 
-    private static ParachuteGame StartGame(GameRules rules, params Drop[] drops)
+    private static ParachuteGame StartGame(ParachuteRules rules, params Drop[] drops)
     {
         var game = new ParachuteGame(rules, new ScriptedDropSchedule(drops));
         game.Start(GameMode.GameB);
@@ -94,7 +94,7 @@ public class GameBTests
     public void Advance_PlayerRowingOneLanePerTick_CanAlwaysCatchEveryone(int seed)
     {
         // Arrange
-        var rules = new GameRules { MaxMisses = 1, StartingTickSeconds = 1, FastestTickSeconds = 1 };
+        var rules = new ParachuteRules { MaxMisses = 1, StartingTickSeconds = 1, FastestTickSeconds = 1 };
         var game = new ParachuteGame(rules, new RandomDropSchedule(new Random(seed)));
         var snaggedIds = new HashSet<int>();
         game.Start(GameMode.GameB);

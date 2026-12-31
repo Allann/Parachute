@@ -1,0 +1,484 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/OctopusGameView.cs" id="script"]
+[ext_resource type="PackedScene" path="res://models/Diver.tscn" id="Diver"]
+[ext_resource type="PackedScene" path="res://models/Octopus.tscn" id="Octopus"]
+[ext_resource type="PackedScene" path="res://models/Figure.tscn" id="Figure"]
+[ext_resource type="PackedScene" path="res://scenes/Hud.tscn" id="Hud"]
+[ext_resource type="PackedScene" path="res://scenes/Sounds.tscn" id="Sounds"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.78, 0.88, 0.93, 1)
+sky_horizon_color = Color(0.95, 0.96, 0.94, 1)
+ground_horizon_color = Color(0.95, 0.96, 0.94, 1)
+ground_bottom_color = Color(0.95, 0.96, 0.94, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="sea"]
+albedo_color = Color(0.47, 0.75, 0.92, 1)
+roughness = 0.6
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="wave"]
+albedo_color = Color(0.12, 0.5, 0.88, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="sand"]
+albedo_color = Color(0.87, 0.62, 0.4, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="weed"]
+albedo_color = Color(0.2, 0.65, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="coral"]
+albedo_color = Color(0.95, 0.75, 0.2, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.62, 0.27, 0.16, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(0.85, 0.2, 0.12, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="rope"]
+albedo_color = Color(0.72, 0.3, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="chest"]
+albedo_color = Color(0.45, 0.24, 0.12, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(1, 0.8, 0.2, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.6, 0.4, 0.05, 1)
+
+[sub_resource type="BoxMesh" id="sea_mesh"]
+material = SubResource("sea")
+size = Vector3(60, 14, 0.1)
+
+[sub_resource type="BoxMesh" id="surface_mesh"]
+material = SubResource("wave")
+size = Vector3(60, 0.14, 1)
+
+[sub_resource type="SphereMesh" id="wave_mesh"]
+material = SubResource("wave")
+radius = 0.7
+height = 0.22
+
+[sub_resource type="BoxMesh" id="bed_mesh"]
+material = SubResource("sand")
+size = Vector3(60, 2, 9)
+
+[sub_resource type="SphereMesh" id="mound_mesh"]
+material = SubResource("sand")
+radius = 1
+height = 2
+
+[sub_resource type="CapsuleMesh" id="frond_mesh"]
+material = SubResource("weed")
+radius = 0.13
+height = 1.5
+
+[sub_resource type="SphereMesh" id="coral_mesh"]
+material = SubResource("coral")
+radius = 0.24
+height = 0.48
+
+[sub_resource type="SphereMesh" id="hull_mesh"]
+material = SubResource("red")
+radius = 1
+height = 1
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="deck_mesh"]
+material = SubResource("red")
+top_radius = 0.97
+bottom_radius = 0.97
+height = 0.06
+
+[sub_resource type="CylinderMesh" id="rope_mesh"]
+material = SubResource("rope")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 5.6
+
+[sub_resource type="CylinderMesh" id="mast_mesh"]
+material = SubResource("wood")
+top_radius = 0.13
+bottom_radius = 0.2
+height = 7
+
+[sub_resource type="CylinderMesh" id="spar_mesh"]
+material = SubResource("wood")
+top_radius = 0.09
+bottom_radius = 0.09
+height = 3
+
+[sub_resource type="TorusMesh" id="rib_mesh"]
+material = SubResource("wood")
+inner_radius = 1.9
+outer_radius = 2.15
+
+[sub_resource type="BoxMesh" id="plank_mesh"]
+material = SubResource("wood")
+size = Vector3(4.5, 0.3, 0.12)
+
+[sub_resource type="BoxMesh" id="chest_mesh"]
+material = SubResource("chest")
+size = Vector3(1.7, 0.95, 1.1)
+
+[sub_resource type="BoxMesh" id="band_mesh"]
+material = SubResource("gold")
+size = Vector3(0.16, 1, 1.15)
+
+[sub_resource type="CylinderMesh" id="lid_mesh"]
+material = SubResource("chest")
+top_radius = 0.55
+bottom_radius = 0.55
+height = 1.7
+
+[sub_resource type="SphereMesh" id="coin_mesh"]
+material = SubResource("gold")
+radius = 0.2
+height = 0.3
+
+[node name="Octopus" type="Node3D" node_paths=PackedStringArray("Diver", "Octopus", "Spots", "WaitingDivers", "Hud", "Sounds")]
+script = ExtResource("script")
+DiverScene = ExtResource("Diver")
+Diver = NodePath("Diver")
+Octopus = NodePath("Creature")
+Spots = [NodePath("BoatSpot"), NodePath("RopeSpot"), NodePath("RopeEndSpot"), NodePath("SeaweedSpot"), NodePath("OpenSandSpot"), NodePath("TreasureSpot")]
+WaitingDivers = [NodePath("WaitingDiver1"), NodePath("WaitingDiver2")]
+Hud = NodePath("Hud")
+Sounds = NodePath("Sounds")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 5.2, 15)
+rotation = Vector3(-0.06, 0, 0)
+fov = 45.0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, 0.5, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Sky" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+mesh = SubResource("sea_mesh")
+position = Vector3(0, 1.35, -5)
+
+[node name="Surface" type="MeshInstance3D" parent="."]
+mesh = SubResource("surface_mesh")
+position = Vector3(0, 8.3, -4.4)
+
+[node name="Bed" type="MeshInstance3D" parent="."]
+mesh = SubResource("bed_mesh")
+position = Vector3(0, -1, -1.5)
+
+[node name="LeftMound" type="MeshInstance3D" parent="."]
+mesh = SubResource("mound_mesh")
+position = Vector3(-10, -0.6, -0.6)
+scale = Vector3(4, 2.15, 2.2)
+
+[node name="RightMound" type="MeshInstance3D" parent="."]
+mesh = SubResource("mound_mesh")
+position = Vector3(9.5, -0.6, -1.5)
+scale = Vector3(4, 1.4, 2)
+
+[node name="Wave1" type="MeshInstance3D" parent="."]
+mesh = SubResource("wave_mesh")
+position = Vector3(-10, 6.6, -2)
+scale = Vector3(1, 0.8, 0.3)
+
+[node name="Wave2" type="MeshInstance3D" parent="."]
+mesh = SubResource("wave_mesh")
+position = Vector3(-4.6, 6.1, -2)
+scale = Vector3(1, 0.8, 0.3)
+
+[node name="Wave3" type="MeshInstance3D" parent="."]
+mesh = SubResource("wave_mesh")
+position = Vector3(-1.2, 3.4, -3)
+scale = Vector3(1, 0.8, 0.3)
+
+[node name="Wave4" type="MeshInstance3D" parent="."]
+mesh = SubResource("wave_mesh")
+position = Vector3(-5.6, 4.2, -3)
+scale = Vector3(1, 0.8, 0.3)
+
+[node name="Wave5" type="MeshInstance3D" parent="."]
+mesh = SubResource("wave_mesh")
+position = Vector3(2.4, 2.6, -3)
+scale = Vector3(1, 0.8, 0.3)
+
+[node name="Wave6" type="MeshInstance3D" parent="."]
+mesh = SubResource("wave_mesh")
+position = Vector3(6.9, 2.9, -3)
+scale = Vector3(1, 0.8, 0.3)
+
+[node name="Wave7" type="MeshInstance3D" parent="."]
+mesh = SubResource("wave_mesh")
+position = Vector3(-2.8, 2.4, -3)
+scale = Vector3(1, 0.8, 0.3)
+
+[node name="Wave8" type="MeshInstance3D" parent="."]
+mesh = SubResource("wave_mesh")
+position = Vector3(-9.6, 3.4, -3)
+scale = Vector3(1, 0.8, 0.3)
+
+[node name="Wave9" type="MeshInstance3D" parent="."]
+mesh = SubResource("wave_mesh")
+position = Vector3(8.6, 3.9, -3)
+scale = Vector3(1, 0.8, 0.3)
+
+[node name="Seaweed1" type="MeshInstance3D" parent="."]
+mesh = SubResource("frond_mesh")
+position = Vector3(-6.2, 0.72, -1.2)
+rotation = Vector3(0, 0, -0.18)
+scale = Vector3(1, 1.2, 1)
+
+[node name="Seaweed2" type="MeshInstance3D" parent="."]
+mesh = SubResource("frond_mesh")
+position = Vector3(-5.8, 0.54, -1.4)
+rotation = Vector3(0, 0, 0.18)
+scale = Vector3(1, 0.9, 1)
+
+[node name="Seaweed3" type="MeshInstance3D" parent="."]
+mesh = SubResource("frond_mesh")
+position = Vector3(-6.6, 0.48, -1.5)
+rotation = Vector3(0, 0, -0.18)
+scale = Vector3(1, 0.8, 1)
+
+[node name="Seaweed4" type="MeshInstance3D" parent="."]
+mesh = SubResource("frond_mesh")
+position = Vector3(-2.1, 0.84, -1.3)
+rotation = Vector3(0, 0, 0.18)
+scale = Vector3(1, 1.4, 1)
+
+[node name="Seaweed5" type="MeshInstance3D" parent="."]
+mesh = SubResource("frond_mesh")
+position = Vector3(-1.7, 0.6, -1.5)
+rotation = Vector3(0, 0, -0.18)
+scale = Vector3(1, 1, 1)
+
+[node name="Seaweed6" type="MeshInstance3D" parent="."]
+mesh = SubResource("frond_mesh")
+position = Vector3(2.3, 0.54, -1.4)
+rotation = Vector3(0, 0, 0.18)
+scale = Vector3(1, 0.9, 1)
+
+[node name="Seaweed7" type="MeshInstance3D" parent="."]
+mesh = SubResource("frond_mesh")
+position = Vector3(2.7, 0.78, -1.3)
+rotation = Vector3(0, 0, -0.18)
+scale = Vector3(1, 1.3, 1)
+
+[node name="Seaweed8" type="MeshInstance3D" parent="."]
+mesh = SubResource("frond_mesh")
+position = Vector3(-10.4, 1.94, -0.2)
+rotation = Vector3(0, 0, 0.18)
+scale = Vector3(1, 0.9, 1)
+
+[node name="Coral1" type="MeshInstance3D" parent="."]
+mesh = SubResource("coral_mesh")
+position = Vector3(-5, 0.15, -1)
+
+[node name="Coral2" type="MeshInstance3D" parent="."]
+mesh = SubResource("coral_mesh")
+position = Vector3(-4.7, 0.4, -1.1)
+
+[node name="Coral3" type="MeshInstance3D" parent="."]
+mesh = SubResource("coral_mesh")
+position = Vector3(-5.3, 0.35, -1.2)
+
+[node name="Coral4" type="MeshInstance3D" parent="."]
+mesh = SubResource("coral_mesh")
+position = Vector3(1.5, 0.15, -1)
+
+[node name="Coral5" type="MeshInstance3D" parent="."]
+mesh = SubResource("coral_mesh")
+position = Vector3(1.8, 0.35, -1.2)
+
+[node name="Coral6" type="MeshInstance3D" parent="."]
+mesh = SubResource("coral_mesh")
+position = Vector3(-9.4, 1.6, 0.2)
+
+[node name="Coral7" type="MeshInstance3D" parent="."]
+mesh = SubResource("coral_mesh")
+position = Vector3(-9.8, 1.7, 0)
+
+[node name="Boat" type="Node3D" parent="."]
+position = Vector3(-7.3, 8, 0)
+
+[node name="Hull" type="MeshInstance3D" parent="Boat"]
+mesh = SubResource("hull_mesh")
+rotation = Vector3(3.1416, 0, 0)
+scale = Vector3(2.7, 0.75, 0.8)
+
+[node name="Deck" type="MeshInstance3D" parent="Boat"]
+mesh = SubResource("deck_mesh")
+scale = Vector3(2.7, 1, 0.8)
+
+[node name="Rope" type="MeshInstance3D" parent="."]
+mesh = SubResource("rope_mesh")
+position = Vector3(-9.2, 5.1, -0.2)
+rotation = Vector3(0, 0, 0.09)
+
+[node name="Mast" type="MeshInstance3D" parent="."]
+mesh = SubResource("mast_mesh")
+position = Vector3(9.9, 3.4, -2.6)
+rotation = Vector3(0, 0, -0.12)
+
+[node name="Spar1" type="MeshInstance3D" parent="."]
+mesh = SubResource("spar_mesh")
+position = Vector3(10.1, 5.3, -2.5)
+rotation = Vector3(0, 0, 1.4)
+
+[node name="Spar2" type="MeshInstance3D" parent="."]
+mesh = SubResource("spar_mesh")
+position = Vector3(10, 3.9, -2.5)
+rotation = Vector3(0, 0, 1.45)
+
+[node name="Rib1" type="MeshInstance3D" parent="."]
+mesh = SubResource("rib_mesh")
+position = Vector3(8.3, 0.3, -1.9)
+rotation = Vector3(1.35, 0, 1.2)
+scale = Vector3(1, 1, 1)
+
+[node name="Rib2" type="MeshInstance3D" parent="."]
+mesh = SubResource("rib_mesh")
+position = Vector3(9.3, 0.3, -1.9)
+rotation = Vector3(1.35, 0, 1.2)
+scale = Vector3(1, 1, 1)
+
+[node name="Rib3" type="MeshInstance3D" parent="."]
+mesh = SubResource("rib_mesh")
+position = Vector3(10.3, 0.3, -1.9)
+rotation = Vector3(1.35, 0, 1.2)
+scale = Vector3(1, 1, 1)
+
+[node name="Plank1" type="MeshInstance3D" parent="."]
+mesh = SubResource("plank_mesh")
+position = Vector3(9.4, 1.2, -1)
+rotation = Vector3(0, 0, -0.15)
+
+[node name="Plank2" type="MeshInstance3D" parent="."]
+mesh = SubResource("plank_mesh")
+position = Vector3(9.6, 0.65, -0.9)
+rotation = Vector3(0, 0, -0.1)
+
+[node name="Chest" type="Node3D" parent="."]
+position = Vector3(6.7, 0.45, -0.1)
+rotation = Vector3(0, -0.25, 0.08)
+
+[node name="Box" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("chest_mesh")
+
+[node name="Band1" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("band_mesh")
+position = Vector3(-0.5, 0, 0)
+
+[node name="Band2" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("band_mesh")
+position = Vector3(0.5, 0, 0)
+
+[node name="Lid" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("lid_mesh")
+position = Vector3(0, 0.95, -0.6)
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Coin1" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("coin_mesh")
+position = Vector3(-0.5, 0.5, 0.1)
+
+[node name="Coin2" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("coin_mesh")
+position = Vector3(-0.1, 0.55, 0.2)
+
+[node name="Coin3" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("coin_mesh")
+position = Vector3(0.3, 0.52, 0.05)
+
+[node name="Coin4" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("coin_mesh")
+position = Vector3(0.6, 0.48, 0.2)
+
+[node name="Coin5" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("coin_mesh")
+position = Vector3(-0.3, 0.62, -0.1)
+
+[node name="Coin6" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("coin_mesh")
+position = Vector3(0.1, 0.65, -0.1)
+
+[node name="Coin7" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("coin_mesh")
+position = Vector3(-1.2, -0.35, 0.5)
+
+[node name="Coin8" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("coin_mesh")
+position = Vector3(-1, -0.4, 0.8)
+
+[node name="Coin9" type="MeshInstance3D" parent="Chest"]
+mesh = SubResource("coin_mesh")
+position = Vector3(1.1, -0.35, 0.7)
+
+[node name="BoatSpot" type="Marker3D" parent="."]
+position = Vector3(-9, 7.95, 0)
+
+[node name="RopeSpot" type="Marker3D" parent="."]
+position = Vector3(-8.5, 4.9, 0)
+
+[node name="RopeEndSpot" type="Marker3D" parent="."]
+position = Vector3(-8.1, 1.7, 0)
+
+[node name="SeaweedSpot" type="Marker3D" parent="."]
+position = Vector3(-4, 0.15, 0)
+
+[node name="OpenSandSpot" type="Marker3D" parent="."]
+position = Vector3(0.3, 0.05, 0)
+
+[node name="TreasureSpot" type="Marker3D" parent="."]
+position = Vector3(4.4, 0.05, 0)
+
+[node name="WaitingDiver1" parent="." instance=ExtResource("Diver")]
+position = Vector3(-7.5, 7.95, 0)
+
+[node name="WaitingDiver2" parent="." instance=ExtResource("Diver")]
+position = Vector3(-6.2, 7.95, 0)
+
+[node name="Creature" parent="." instance=ExtResource("Octopus")]
+
+[node name="Diver" parent="." instance=ExtResource("Diver")]
+position = Vector3(-9, 7.95, 0)
+
+[node name="Sounds" parent="." instance=ExtResource("Sounds")]
+
+[node name="Hud" parent="." instance=ExtResource("Hud")]
+
+[node name="ScoreLabel" parent="Hud"]
+offset_left = 560.0
+offset_right = 720.0
+
+[node name="MissesLabel" parent="Hud"]
+offset_left = 920.0
+offset_right = 1240.0
+horizontal_alignment = 2
+
+[node name="MirroredFigureUnderSand" parent="." instance=ExtResource("Figure")]
+position = Vector3(0, -1.8, 1.5)
+scale = Vector3(-0.8, 0.8, 0.8)

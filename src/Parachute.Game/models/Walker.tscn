@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/WalkerView.cs" id="script"]
+[ext_resource type="PackedScene" path="res://models/Figure.tscn" id="Figure"]
+
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(0.9, 0.2, 0.15, 1)
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="ring_mesh"]
+material = SubResource("red")
+inner_radius = 0.38
+outer_radius = 0.68
+
+[node name="Walker" type="Node3D" node_paths=PackedStringArray("Figure", "RubberRing")]
+script = ExtResource("script")
+Figure = NodePath("Figure")
+RubberRing = NodePath("RubberRing")
+
+[node name="Figure" parent="." instance=ExtResource("Figure")]
+position = Vector3(0, 0.05, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="RubberRing" type="MeshInstance3D" parent="."]
+mesh = SubResource("ring_mesh")
+position = Vector3(0, 0.75, 0)
+visible = false

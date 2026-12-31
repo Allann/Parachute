@@ -4,6 +4,6 @@ public enum GameMode
 {
     GameA,
 
-    /// <summary>Like Game A, but parachutists can also get caught in the palm tree.</summary>
+    /// <summary>The harder version. Each game has its own twist.</summary>
     GameB,
 }
