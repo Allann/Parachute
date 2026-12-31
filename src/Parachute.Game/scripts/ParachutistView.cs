@@ -23,6 +23,8 @@ public partial class ParachutistView : Node3D
     // Far enough towards the camera to swim past the boat instead of through it.
     private const float SwimmingLaneZ = 2;
 
+    // Where people stand in the boat, measured from the middle of the boat.
+    private static readonly Vector3 LandingSpot = new(0, 0.45f, 0);
     private static readonly Vector3 CollapsedCanopy = new(1.2f, 0.05f, 1.2f);
 
     // Where the snagged canopy is hooked, which is the point it swings around.
@@ -66,6 +68,9 @@ public partial class ParachutistView : Node3D
         tween.TweenProperty(Canopy, "scale", CollapsedCanopy, 0.2);
         tween.TweenCallback(Callable.From(QueueFree)).SetDelay(0.1);
     }
+
+    /// <param name="share">How much of the remaining distance to cover, from 0 to 1.</param>
+    public void MoveTowardsLandingSpot(float share) => Position = Position.Lerp(LandingSpot, share);
 
     public void SplashDown()
     {
