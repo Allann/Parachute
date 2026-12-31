@@ -31,6 +31,7 @@ end the game. Everything speeds up as you score. Reaching 200 or 500 points clea
 | Space or Enter | Play the same game again |
 | Left / Right, or A / D | Row |
 | M | Sound on or off |
+| Esc | Quit. A game in progress is not counted towards the best score |
 
 The best score for each game is saved in `%APPDATA%\Godot\app_userdata\Parachute\high_scores.cfg`.
 Delete that file to reset them.

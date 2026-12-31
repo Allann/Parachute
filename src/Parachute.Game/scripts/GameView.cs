@@ -39,10 +39,10 @@ public partial class GameView : Node3D
     /// <summary>Godot calls this for every key press that nothing else has handled.</summary>
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (@event.IsActionPressed("move_left")) _game.MoveBoatLeft();
-        else if (@event.IsActionPressed("move_right")) _game.MoveBoatRight();
+        if (@event.IsActionPressed("quit_game")) GetTree().Quit();
         else if (@event.IsActionPressed("toggle_mute")) Sounds.ToggleMute();
-        else if (_game.Status != GameStatus.Playing) StartChosenGame(@event);
+        else if (_game.Status == GameStatus.Playing) RowBoat(@event);
+        else StartChosenGame(@event);
     }
 
     /// <summary>Godot calls this every frame. <paramref name="delta"/> is the seconds since the last one.</summary>
@@ -53,6 +53,12 @@ public partial class GameView : Node3D
         Boat.RowTo(Stage.GetLaneX(_game.BoatLane));
         ShowParachutists();
         Hud.ShowGame(_game, _highScores, _isNewBest);
+    }
+
+    private void RowBoat(InputEvent @event)
+    {
+        if (@event.IsActionPressed("move_left")) _game.MoveBoatLeft();
+        else if (@event.IsActionPressed("move_right")) _game.MoveBoatRight();
     }
 
     private void StartChosenGame(InputEvent @event)
