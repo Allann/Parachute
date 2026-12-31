@@ -23,6 +23,7 @@ This builds the code and starts the game. To open the project in the Godot edito
 
 Row under each parachutist before they land. You score a point for each catch, and three misses
 end the game. Everything speeds up as you score. Reaching 200 or 500 points clears your misses.
+No more than three parachutists in a row jump into the same lane.
 
 | Key | Action |
 |---|---|

@@ -18,15 +18,20 @@ public sealed class RandomDropSchedule(Random random) : IDropSchedule
     private const int ShortestDelayTicks = 2;
     private const int LongestDelayTicks = 4;
 
+    private const int MaxConsecutiveDropsInLane = 3;
+
     private const double SnagChance = 0.5;
     private const int ShortestSnagTicks = 3;
     private const int LongestSnagTicks = 9;
 
     private static readonly Lane[] Lanes = Enum.GetValues<Lane>();
 
+    private Lane _previousLane;
+    private int _consecutiveDropsInLane;
+
     public Drop GetNextDrop(GameMode mode)
     {
-        var lane = Lanes[random.Next(Lanes.Length)];
+        var lane = PickLane();
         var delayTicks = random.Next(ShortestDelayTicks, LongestDelayTicks + 1);
 
         // The palm tree only reaches over the right lane.
@@ -34,5 +39,17 @@ public sealed class RandomDropSchedule(Random random) : IDropSchedule
         var snagTicks = isSnagged ? random.Next(ShortestSnagTicks, LongestSnagTicks + 1) : 0;
 
         return new Drop(lane, delayTicks, snagTicks);
+    }
+
+    private Lane PickLane()
+    {
+        var allowedLanes = _consecutiveDropsInLane >= MaxConsecutiveDropsInLane
+            ? Lanes.Where(lane => lane != _previousLane).ToArray()
+            : Lanes;
+        var nextLane = allowedLanes[random.Next(allowedLanes.Length)];
+
+        _consecutiveDropsInLane = nextLane == _previousLane ? _consecutiveDropsInLane + 1 : 1;
+        _previousLane = nextLane;
+        return nextLane;
     }
 }
